@@ -1,6 +1,6 @@
 # Nosana: ElizaOSでAIエージェントを構築する
 
-**Qoder IDE**、**ElizaOS**、**Nosanaの分散型GPUネットワーク**を使用して、独自のパーソナルAIエージェントを構築、カスタマイズ、デプロイする方法を学びます。
+**Cursor**、**ElizaOS**、**Nosanaの分散型GPUネットワーク**を使用して、独自のパーソナルAIエージェントを構築、カスタマイズ、デプロイする方法を学びます。
 
 
 ![elizaos overview](/products/elizaos/elizaos-0.webp)
@@ -16,7 +16,7 @@
 以下の技術で構築されたパーソナルAIアシスタント：
 - **[ElizaOS](https://elizaos.ai/)** - オープンソースのAIエージェントフレームワーク
 - **[Nosana](https://nosana.com/?utm_source=aibuilders)** - 分散型GPUコンピュートネットワーク
-- **[Qoder IDE](https://qoder.com/?utm_source=aibuilders)** - AI搭載開発環境
+- **[Cursor](https://cursor.com/?utm_source=aibuilders)** - AI搭載開発環境
 
 このエージェントは次のことができます：
 - 自然な会話を行う
@@ -35,7 +35,7 @@
 - **Ollama** - ローカル埋め込み用（[ollama.com](https://ollama.com)）
 - **Docker** - デプロイメント用
 - **Git** - バージョン管理
-- **Qoder IDE** - AI搭載IDE（[qoder.ai](https://qoder.ai)）
+- **Cursor** - AI搭載IDE（[cursor.ai](https://cursor.com)）
 
 
 
@@ -49,15 +49,15 @@ git clone https://github.com/theaibuilders/nosana_elizaos
 cd nosana_elizaos
 ```
 
-**Qoder IDE**でプロジェクトを開きます：
+**Cursor**でプロジェクトを開きます：
 
 ```bash
-# Qoderで開く
-qoder .
+# Cursorで開く
+cursor .
 ```
 
 <Callout type="tip">
-Qoder IDEはAIアシストコーディングを提供し、エージェントのカスタマイズ、デバッグ、カスタムプラグインの作成を高速化できます。
+CursorはAIアシストコーディングを提供し、エージェントのカスタマイズ、デバッグ、カスタムプラグインの作成を高速化できます。
 </Callout>
 
 
@@ -127,7 +127,7 @@ AI_SDK_LOG_WARNINGS=false
 ```
 
 <Callout type="info">
-NosanaエンドポイントURL（`OPENAI_BASE_URL`として機能）は、NosanaダッシュボードでQwenモデルをデプロイすることで取得できます：
+NosanaエンドポイントURL（`OPENAI_BASE_URL`として機能）は、NosanaダッシュボードでDeepSeek-R1-Distill-Qwen-7Bモデルをデプロイすることで取得できます：
 
 ![NosanaダッシュボードからOPENAI_BASE_URLを取得](/products/elizaos/elizaos-1.webp)
 </Callout>
@@ -176,7 +176,7 @@ nosana_elizaos/
 
 ### キャラクターファイルの編集
 
-Qoder IDEで`characters/agent.character.json`を開きます：
+Cursorで`characters/agent.character.json`を開きます：
 
 ```json
 {
@@ -219,7 +219,7 @@ Qoder IDEで`characters/agent.character.json`を開きます：
 ```
 
 <Callout type="tip">
-QoderのAIアシスタントを使って魅力的なシステムプロンプトを作成できます。エージェントにさせたいことを説明するだけです！
+CursorのAIアシスタントを使って魅力的なシステムプロンプトを作成できます。エージェントにさせたいことを説明するだけです！
 </Callout>
 
 
@@ -336,7 +336,7 @@ export default customPlugin;
 ```
 
 <Callout type="tip">
-Qoderにカスタムアクションの作成を頼んでみてください！エージェントにさせたいことを説明すれば、Qoderがコードを生成します。
+Cursorにカスタムアクションの作成を頼んでみてください！エージェントにさせたいことを説明すれば、Cursorがコードを生成します。
 </Callout>
 
 
@@ -394,7 +394,7 @@ docker push yourusername/nosana-eliza-agent:latest
 
 ### Nosanaダッシュボードからのデプロイ
 
-![NosanaダッシュボードからQwenモデルをデプロイ](/products/elizaos/elizaos-1.webp)
+![Nosanaダッシュボードからモデルをデプロイ](/products/elizaos/elizaos-1.webp)
 
 1. [Nosanaダッシュボード](https://dashboard.nosana.com/deploy)にアクセス
 2. **Expand**をクリックしてジョブ定義エディタを開く
@@ -455,11 +455,11 @@ OPENAI_EMBEDDING_DIMENSIONS=768
 
 
 
-## Qoder IDEの効果的な使い方
+## Cursorの効果的な使い方
 
-Qoder IDEはエージェント開発を強力にサポートします：
+Cursorはエージェント開発を強力にサポートします：
 
-### Qoderに頼んでみる...
+### Cursorに頼んでみる...
 
 - **「天気データを取得するカスタムアクションを追加して」** - アクションコードを生成
 - **「src/index.tsのTypeScriptエラーを修正して」** - コードをデバッグ
@@ -469,7 +469,7 @@ Qoder IDEはエージェント開発を強力にサポートします：
 
 ### キーボードショートカット
 
-- `Cmd/Ctrl + I` - Qoder AIチャットを開く
+- `Cmd/Ctrl + I` - Cursor AIチャットを開く
 - `Cmd/Ctrl + K` - インラインコード生成
 - `Cmd/Ctrl + Shift + I` - AIアシストデバッグ
 
@@ -493,7 +493,7 @@ Qoder IDEはエージェント開発を強力にサポートします：
 - [ElizaOSプラグインディレクトリ](https://elizaos.github.io/eliza/docs/core/plugins)
 - [Nosanaドキュメント](https://docs.nosana.io)
 - [Nosanaダッシュボード](https://dashboard.nosana.com)
-- [Qoder IDE](https://qoder.ai)
+- [Cursor](https://cursor.com)
 - [DeepSeekモデル](https://huggingface.co/deepseek-ai)
 
 

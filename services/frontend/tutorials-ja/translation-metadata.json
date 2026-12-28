@@ -18,33 +18,6 @@
       "model_used": "manual",
       "status": "completed"
     },
-    "Automation/openclaw.mdx": {
-      "original_path": "Automation/openclaw.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Automation/openclaw.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
-    "Agentic Engineering/vibe-code-web-search-agent.mdx": {
-      "original_path": "Agentic Engineering/vibe-code-web-search-agent.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/vibe-code-web-search-agent.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
-    "Agentic Engineering/qoderwork-qoder.mdx": {
-      "original_path": "Agentic Engineering/qoderwork-qoder.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/qoderwork-qoder.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
     "Agentic Engineering/agents_md.mdx": {
       "original_path": "Agentic Engineering/agents_md.mdx",
       "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/agents_md.mdx",
@@ -63,36 +36,9 @@
       "model_used": "manual",
       "status": "completed"
     },
-    "Agentic Engineering/insforge.mdx": {
-      "original_path": "Agentic Engineering/insforge.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/insforge.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
-    "Agentic Engineering/qoder-tutorial.mdx": {
-      "original_path": "Agentic Engineering/qoder-tutorial.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/qoder-tutorial.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
     "Agentic Engineering/ruler_config.mdx": {
       "original_path": "Agentic Engineering/ruler_config.mdx",
       "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/ruler_config.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
-    "Agentic Engineering/zeabur_cursor.mdx": {
-      "original_path": "Agentic Engineering/zeabur_cursor.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/zeabur_cursor.mdx",
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:00:00Z",
       "source_hash": "",
@@ -132,15 +78,6 @@
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:35:20.790765+00:00",
       "source_hash": "2813791cb6d888474e4522c7cd3ee4e96f561bb4544375f50a884528a2dba390",
-      "model_used": "gpt-4o",
-      "status": "completed"
-    },
-    "Frameworks/qwen_cloud_tutorial.ipynb": {
-      "original_path": "Frameworks/qwen_cloud_tutorial.ipynb",
-      "translated_path": "services/frontend/tutorials-ja/Frameworks/qwen_cloud_tutorial.ipynb",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:36:18.315259+00:00",
-      "source_hash": "db11da5f15eff238f50e7b1a83e89a5bc55238da73930422064f7c92394b3e4b",
       "model_used": "gpt-4o",
       "status": "completed"
     },
@@ -243,42 +180,6 @@
       "model_used": "manual",
       "status": "completed"
     },
-    "Automation/flowithos.mdx": {
-      "original_path": "Automation/flowithos.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Automation/flowithos.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
-    "Automation/qoderwork.mdx": {
-      "original_path": "Automation/qoderwork.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Automation/qoderwork.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
-    "Automation/zeabur_n8n.mdx": {
-      "original_path": "Automation/zeabur_n8n.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Automation/zeabur_n8n.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
-    "Browser Use/actionbook.mdx": {
-      "original_path": "Browser Use/actionbook.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Browser Use/actionbook.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
     "Browser Use/stagehand_tutorial.ipynb": {
       "original_path": "Browser Use/stagehand_tutorial.ipynb",
       "translated_path": "services/frontend/tutorials-ja/Browser Use/stagehand_tutorial.ipynb",
@@ -297,29 +198,11 @@
       "model_used": "manual",
       "status": "completed"
     },
-    "Audio/fish_audio_tutorial.ipynb": {
-      "original_path": "Audio/fish_audio_tutorial.ipynb",
-      "translated_path": "services/frontend/tutorials-ja/Audio/fish_audio_tutorial.ipynb",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
     "Observarbility/deepeval_tutorial.ipynb": {
       "original_path": "Observarbility/deepeval_tutorial.ipynb",
       "translated_path": "services/frontend/tutorials-ja/Observarbility/deepeval_tutorial.ipynb",
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
-    "Frameworks/acontext.mdx": {
-      "original_path": "Frameworks/acontext.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Frameworks/acontext.mdx",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T05:00:00Z",
       "source_hash": "",
       "model_used": "manual",
       "status": "completed"
@@ -441,36 +324,9 @@
       "model_used": "manual",
       "status": "completed"
     },
-    "Model Providers/sensenova_tutorial.ipynb": {
-      "original_path": "Model Providers/sensenova_tutorial.ipynb",
-      "translated_path": "services/frontend/tutorials-ja/Model Providers/sensenova_tutorial.ipynb",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T05:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
     "Model Providers/togetherai_tutorial.ipynb": {
       "original_path": "Model Providers/togetherai_tutorial.ipynb",
       "translated_path": "services/frontend/tutorials-ja/Model Providers/togetherai_tutorial.ipynb",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T05:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
-    "Model Providers/wavespeed.ipynb": {
-      "original_path": "Model Providers/wavespeed.ipynb",
-      "translated_path": "services/frontend/tutorials-ja/Model Providers/wavespeed.ipynb",
-      "language": "ja-jp",
-      "translation_date": "2026-06-21T05:00:00Z",
-      "source_hash": "",
-      "model_used": "manual",
-      "status": "completed"
-    },
-    "Model Providers/zeabur_ai_hub_tutorial.ipynb": {
-      "original_path": "Model Providers/zeabur_ai_hub_tutorial.ipynb",
-      "translated_path": "services/frontend/tutorials-ja/Model Providers/zeabur_ai_hub_tutorial.ipynb",
       "language": "ja-jp",
       "translation_date": "2026-06-21T05:00:00Z",
       "source_hash": "",

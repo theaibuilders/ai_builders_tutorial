@@ -229,7 +229,7 @@ pip install -r requirements.txt
            "source_files": [
                "Audio/deepgram_tutorial.ipynb",
                "Automation/anygen.mdx",
-               "Automation/flowithos.mdx"
+               "Automation/anygen.mdx"
            ],
            "target_languages": ["zh-cn", "ja-jp"],
            "priority": "manual"

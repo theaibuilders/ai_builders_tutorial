@@ -276,6 +276,10 @@ export function scanTutorialsDirectory(): TutorialSection[] {
         if (!isOverviewA && isOverviewB) return 1;
         return a.name.localeCompare(b.name);
       });
+      // Skip empty categories so the sidebar and navigation stay valid
+      if (files.length === 0) {
+        continue;
+      }
       sections.push({
         name: sectionDir.charAt(0).toUpperCase() + sectionDir.slice(1),
         path: sectionDir,
