@@ -1,6 +1,6 @@
 # Nosana: Building an AI Agent with ElizaOS
 
-Learn how to build, customize, and deploy your own personal AI agent using **Qoder IDE**, **ElizaOS**, and **Nosana's decentralized GPU network**.
+Learn how to build, customize, and deploy your own personal AI agent using **Cursor**, **ElizaOS**, and **Nosana's decentralized GPU network**.
 
 
 ![elizaos overview](/products/elizaos/elizaos-0.webp)
@@ -16,7 +16,7 @@ This tutorial walks you through building a fully functional AI agent that runs o
 A personal AI assistant powered by:
 - **[ElizaOS](https://elizaos.ai/)** - An open-source AI agent framework
 - **[Nosana](https://nosana.com/?utm_source=aibuilders)** - Decentralized GPU compute network
-- **[Qoder IDE](https://qoder.com/?utm_source=aibuilders)** - AI-powered development environment
+- **[Cursor](https://cursor.com/?utm_source=aibuilders)** - AI-powered development environment
 
 The agent will be able to:
 - Have natural conversations
@@ -35,7 +35,7 @@ Before you begin, make sure you have:
 - **Ollama** - For local embeddings ([ollama.com](https://ollama.com))
 - **Docker** - For deployment
 - **Git** - Version control
-- **Qoder IDE** - AI-powered IDE ([qoder.ai](https://qoder.ai))
+- **Cursor** - AI-powered IDE ([cursor.ai](https://cursor.com))
 
 
 
@@ -49,15 +49,15 @@ git clone https://github.com/theaibuilders/nosana_elizaos
 cd nosana_elizaos
 ```
 
-Open the project in **Qoder IDE**:
+Open the project in **Cursor**:
 
 ```bash
-# Open with Qoder
-qoder .
+# Open with Cursor
+cursor .
 ```
 
 <Callout type="tip">
-Qoder IDE provides AI-assisted coding that can help you customize your agent, debug issues, and write custom plugins faster.
+Cursor provides AI-assisted coding that can help you customize your agent, debug issues, and write custom plugins faster.
 </Callout>
 
 
@@ -127,7 +127,7 @@ AI_SDK_LOG_WARNINGS=false
 ```
 
 <Callout type="info">
-You can get your Nosana endpoint URL (which serves as the `OPENAI_BASE_URL`) from the Nosana dashboard by deploying a Qwen model:
+You can get your Nosana endpoint URL (which serves as the `OPENAI_BASE_URL`) from the Nosana dashboard by deploying the DeepSeek-R1-Distill-Qwen-7B model:
 
 ![Get OPENAI_BASE_URL from Nosana dashboard](/products/elizaos/elizaos-1.webp)
 </Callout>
@@ -176,7 +176,7 @@ nosana_elizaos/
 
 ### Edit the Character File
 
-Open `characters/agent.character.json` in Qoder IDE:
+Open `characters/agent.character.json` in Cursor:
 
 ```json
 {
@@ -219,7 +219,7 @@ Edit the `system` field to define your agent's behavior:
 ```
 
 <Callout type="tip">
-Use Qoder's AI assistant to help you write compelling system prompts. Just describe what you want your agent to do!
+Use Cursor's AI assistant to help you write compelling system prompts. Just describe what you want your agent to do!
 </Callout>
 
 
@@ -336,7 +336,7 @@ export default customPlugin;
 ```
 
 <Callout type="tip">
-Ask Qoder to help you write custom actions! Describe what you want your agent to do, and Qoder will generate the code.
+Ask Cursor to help you write custom actions! Describe what you want your agent to do, and Cursor will generate the code.
 </Callout>
 
 
@@ -394,7 +394,7 @@ Edit `nos_job_def/nosana_eliza_job_definition.json`:
 
 ### Deploy via Nosana Dashboard
 
-![Deploy Qwen model from Nosana dashboard](/products/elizaos/elizaos-1.webp)
+![Deploy the model from Nosana dashboard](/products/elizaos/elizaos-1.webp)
 
 1. Go to [Nosana Dashboard](https://dashboard.nosana.com/deploy)
 2. Click **Expand** to open the job definition editor
@@ -455,11 +455,11 @@ Check that:
 
 
 
-## Using Qoder IDE Effectively
+## Using Cursor Effectively
 
-Qoder IDE supercharges your agent development:
+Cursor supercharges your agent development:
 
-### Ask Qoder to...
+### Ask Cursor to...
 
 - **"Add a custom action that fetches weather data"** - Generates the action code
 - **"Fix the TypeScript errors in src/index.ts"** - Debugs your code
@@ -469,7 +469,7 @@ Qoder IDE supercharges your agent development:
 
 ### Keyboard Shortcuts
 
-- `Cmd/Ctrl + I` - Open Qoder AI chat
+- `Cmd/Ctrl + I` - Open Cursor AI chat
 - `Cmd/Ctrl + K` - Inline code generation
 - `Cmd/Ctrl + Shift + I` - AI-assisted debugging
 
@@ -493,7 +493,7 @@ Now that you have a working agent, try:
 - [ElizaOS Plugin Directory](https://elizaos.github.io/eliza/docs/core/plugins)
 - [Nosana Documentation](https://docs.nosana.io)
 - [Nosana Dashboard](https://dashboard.nosana.com)
-- [Qoder IDE](https://qoder.ai)
+- [Cursor](https://cursor.com)
 - [DeepSeek Models](https://huggingface.co/deepseek-ai)
 
 
