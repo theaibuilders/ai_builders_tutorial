@@ -12,6 +12,28 @@
       "entrypoint": "main:app"
     }
   },
+  "redirects": [
+    {
+      "source": "/tutorials/Vibe Coding",
+      "destination": "/tutorials/Agentic Engineering",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials/Vibe Coding/:path*",
+      "destination": "/tutorials/Agentic Engineering/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials/Vibe%20Coding",
+      "destination": "/tutorials/Agentic%20Engineering",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials/Vibe%20Coding/:path*",
+      "destination": "/tutorials/Agentic%20Engineering/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

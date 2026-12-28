@@ -1,8 +1,8 @@
 {
   "translations": {
-    "Vibe Coding/codeaf.mdx": {
-      "original_path": "Vibe Coding/codeaf.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Vibe Coding/codeaf.mdx",
+    "Agentic Engineering/codeaf.mdx": {
+      "original_path": "Agentic Engineering/codeaf.mdx",
+      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/codeaf.mdx",
       "language": "ja-jp",
       "translation_date": "2026-11-10T06:55:57Z",
       "source_hash": "beff13099ecb7d2de746280222ec949d164106b576a4c6ea8401a25ae44d92c6",
@@ -27,72 +27,72 @@
       "model_used": "manual",
       "status": "completed"
     },
-    "Vibe Coding/vibe-code-web-search-agent.mdx": {
-      "original_path": "Vibe Coding/vibe-code-web-search-agent.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Vibe Coding/vibe-code-web-search-agent.mdx",
+    "Agentic Engineering/vibe-code-web-search-agent.mdx": {
+      "original_path": "Agentic Engineering/vibe-code-web-search-agent.mdx",
+      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/vibe-code-web-search-agent.mdx",
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:00:00Z",
       "source_hash": "",
       "model_used": "manual",
       "status": "completed"
     },
-    "Vibe Coding/qoderwork-qoder.mdx": {
-      "original_path": "Vibe Coding/qoderwork-qoder.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Vibe Coding/qoderwork-qoder.mdx",
+    "Agentic Engineering/qoderwork-qoder.mdx": {
+      "original_path": "Agentic Engineering/qoderwork-qoder.mdx",
+      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/qoderwork-qoder.mdx",
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:00:00Z",
       "source_hash": "",
       "model_used": "manual",
       "status": "completed"
     },
-    "Vibe Coding/agents_md.mdx": {
-      "original_path": "Vibe Coding/agents_md.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Vibe Coding/agents_md.mdx",
+    "Agentic Engineering/agents_md.mdx": {
+      "original_path": "Agentic Engineering/agents_md.mdx",
+      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/agents_md.mdx",
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:00:00Z",
       "source_hash": "",
       "model_used": "manual",
       "status": "completed"
     },
-    "Vibe Coding/cursor_custom_modes.mdx": {
-      "original_path": "Vibe Coding/cursor_custom_modes.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Vibe Coding/cursor_custom_modes.mdx",
+    "Agentic Engineering/cursor_custom_modes.mdx": {
+      "original_path": "Agentic Engineering/cursor_custom_modes.mdx",
+      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/cursor_custom_modes.mdx",
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:00:00Z",
       "source_hash": "",
       "model_used": "manual",
       "status": "completed"
     },
-    "Vibe Coding/insforge.mdx": {
-      "original_path": "Vibe Coding/insforge.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Vibe Coding/insforge.mdx",
+    "Agentic Engineering/insforge.mdx": {
+      "original_path": "Agentic Engineering/insforge.mdx",
+      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/insforge.mdx",
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:00:00Z",
       "source_hash": "",
       "model_used": "manual",
       "status": "completed"
     },
-    "Vibe Coding/qoder-tutorial.mdx": {
-      "original_path": "Vibe Coding/qoder-tutorial.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Vibe Coding/qoder-tutorial.mdx",
+    "Agentic Engineering/qoder-tutorial.mdx": {
+      "original_path": "Agentic Engineering/qoder-tutorial.mdx",
+      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/qoder-tutorial.mdx",
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:00:00Z",
       "source_hash": "",
       "model_used": "manual",
       "status": "completed"
     },
-    "Vibe Coding/ruler_config.mdx": {
-      "original_path": "Vibe Coding/ruler_config.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Vibe Coding/ruler_config.mdx",
+    "Agentic Engineering/ruler_config.mdx": {
+      "original_path": "Agentic Engineering/ruler_config.mdx",
+      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/ruler_config.mdx",
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:00:00Z",
       "source_hash": "",
       "model_used": "manual",
       "status": "completed"
     },
-    "Vibe Coding/zeabur_cursor.mdx": {
-      "original_path": "Vibe Coding/zeabur_cursor.mdx",
-      "translated_path": "services/frontend/tutorials-ja/Vibe Coding/zeabur_cursor.mdx",
+    "Agentic Engineering/zeabur_cursor.mdx": {
+      "original_path": "Agentic Engineering/zeabur_cursor.mdx",
+      "translated_path": "services/frontend/tutorials-ja/Agentic Engineering/zeabur_cursor.mdx",
       "language": "ja-jp",
       "translation_date": "2026-06-21T04:00:00Z",
       "source_hash": "",

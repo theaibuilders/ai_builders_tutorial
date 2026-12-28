@@ -95,9 +95,11 @@ function autoUpdateMetadata() {
   for (const tutorial of allTutorials) {
     if (!metadata.tutorials[tutorial]) {
       console.log(`📝 Found new tutorial: ${tutorial}`);
+      const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
       metadata.tutorials[tutorial] = {
         authorId: "devon-sun",
-        lastUpdated: new Date().toISOString().split('T')[0] // YYYY-MM-DD format
+        publishedDate: today,
+        lastUpdated: today
       };
       updated = true;
     }
