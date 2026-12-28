@@ -2,7 +2,28 @@
 import TutorialLayout from '../../layouts/TutorialLayout.astro';
 import { extractMarkdownHeadings } from '../../utils/notebook';
 import { scanTutorialsDirectory, findTutorialFile, loadTranslatedTutorial } from '../../utils/fileSystem';
+import { injectLatestTutorials, isOverviewTutorial } from '../../utils/latestTutorials';
 import type { TutorialFile, TutorialSection } from '../../types/tutorial';
+
+const LEGACY_CATEGORY = 'Vibe Coding';
+const RENAMED_CATEGORY = 'Agentic Engineering';
+
+function decodeTutorialPath(slug: string | string[] | undefined): string {
+  const raw = Array.isArray(slug) ? slug.join('/') : (slug || '');
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
+function redirectLegacyCategoryPath(fullPath: string, search: string) {
+  if (fullPath === LEGACY_CATEGORY || fullPath.startsWith(`${LEGACY_CATEGORY}/`)) {
+    const nextPath = `${RENAMED_CATEGORY}${fullPath.slice(LEGACY_CATEGORY.length)}`;
+    return `/tutorials/${nextPath}${search}`;
+  }
+  return null;
+}
 
 // Disable prerendering for this page to enable dynamic content updates
 export const prerender = false;
@@ -541,7 +562,12 @@ let currentFile: TutorialFile | undefined;
 const langParam = Astro.url.searchParams.get('lang') || 'en';
 
 if (slug) {
-  const fullPath = Array.isArray(slug) ? slug.join('/') : slug;
+  const fullPath = decodeTutorialPath(slug);
+  const legacyRedirect = redirectLegacyCategoryPath(fullPath, Astro.url.search || '');
+  if (legacyRedirect) {
+    return Astro.redirect(legacyRedirect, 301);
+  }
+
   currentFile = findTutorialFile(sections, fullPath);
   
   // Try to load translated version if language is not English
@@ -553,6 +579,13 @@ if (slug) {
     } else {
       console.log(`No ${langParam} translation available for ${fullPath}, using English`);
     }
+  }
+
+  if (currentFile?.type === 'markdown' && currentFile.content && isOverviewTutorial(currentFile.path)) {
+    currentFile = {
+      ...currentFile,
+      content: injectLatestTutorials(currentFile.content, sections, langParam)
+    };
   }
 }
 

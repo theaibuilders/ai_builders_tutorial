@@ -2,269 +2,340 @@
   "tutorials": {
     "Frameworks/langchain.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-04-15"
+      "lastUpdated": "2025-04-15",
+      "publishedDate": "2025-07-29"
     },
     "Frameworks/llamaindex_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-06-07"
+      "lastUpdated": "2025-06-07",
+      "publishedDate": "2025-07-30"
     },
     "Gateways/litellm_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-07-20"
+      "lastUpdated": "2025-07-20",
+      "publishedDate": "2025-07-30"
     },
     "Model Providers/nosana_tutorial_openai_sdk.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-01"
+      "lastUpdated": "2025-08-01",
+      "publishedDate": "2025-08-01"
     },
     "Chat UI Framework/gradio_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-03"
+      "lastUpdated": "2025-08-03",
+      "publishedDate": "2025-08-04"
     },
     "Gateways/openrouter_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-05-25"
+      "lastUpdated": "2025-05-25",
+      "publishedDate": "2025-08-04"
     },
     "Frameworks/crewai_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-07-04"
+      "lastUpdated": "2025-07-04",
+      "publishedDate": "2025-08-04"
     },
     "Model Providers/togetherai_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-02"
+      "lastUpdated": "2025-08-02",
+      "publishedDate": "2025-08-06"
     },
     "Fine Tuning/finetuning_togetherai.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-05"
+      "lastUpdated": "2025-08-05",
+      "publishedDate": "2025-08-06"
     },
     "Model Providers/replicate_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-09"
+      "lastUpdated": "2025-08-09",
+      "publishedDate": "2025-08-09"
     },
     "Fine Tuning/replicate_fine_tuning.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-09"
+      "lastUpdated": "2025-08-09",
+      "publishedDate": "2025-08-09"
     },
     "Model Providers/nosana_gpt_oss_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-10"
+      "lastUpdated": "2025-08-10",
+      "publishedDate": "2025-08-11"
     },
     "Observarbility/deepeval_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-12"
+      "lastUpdated": "2025-08-12",
+      "publishedDate": "2025-08-05"
     },
     "Image and Video/nosana_stable_diffusion_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-12"
+      "lastUpdated": "2025-08-12",
+      "publishedDate": "2025-08-12"
     },
     "Image and Video/nosana_minimax_h3_text_to_video.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-09-03"
+      "lastUpdated": "2026-09-03",
+      "publishedDate": "2026-09-03"
     },
     "Frameworks/mastra_tutorial.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-13"
+      "lastUpdated": "2025-08-13",
+      "publishedDate": "2025-08-13"
     },
     "Overview/tutorial_overview.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-13"
+      "lastUpdated": "2025-08-13",
+      "publishedDate": "2025-09-02"
     },
     "Frameworks/vercel_ai_sdk.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-14"
+      "lastUpdated": "2025-08-14",
+      "publishedDate": "2025-08-14"
     },
     "Web Search/brightdata_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-14"
+      "lastUpdated": "2025-08-14",
+      "publishedDate": "2025-08-14"
     },
     "Audio/deepgram_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-14"
+      "lastUpdated": "2025-08-14",
+      "publishedDate": "2025-08-14"
     },
     "Data and Memory/qdrant_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-07-18"
+      "lastUpdated": "2025-07-18",
+      "publishedDate": "2025-08-18"
     },
     "Chat UI Framework/copilotkit_tutorial.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-19"
+      "lastUpdated": "2025-08-19",
+      "publishedDate": "2025-08-19"
     },
     "Frameworks/strands_agents.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-05"
+      "lastUpdated": "2025-08-05",
+      "publishedDate": "2025-08-21"
     },
     "Browser Use/stagehand_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-07-21"
+      "lastUpdated": "2025-07-21",
+      "publishedDate": "2025-08-21"
     },
     "Frameworks/google_adk.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-07-22"
+      "lastUpdated": "2025-07-22",
+      "publishedDate": "2025-08-21"
     },
     "Model Providers/cerebras_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-07-24"
+      "lastUpdated": "2025-07-24",
+      "publishedDate": "2025-08-23"
     },
     "Model Providers/ai21_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-07-25"
+      "lastUpdated": "2025-07-25",
+      "publishedDate": "2025-08-25"
     },
     "Data and Memory/bright_data_dataset.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-07-29"
+      "lastUpdated": "2025-07-29",
+      "publishedDate": "2025-08-29"
     },
     "Automation/zeabur_n8n.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-30"
-    },
-    "Vibe Coding/zeabur_cursor.mdx": {
-      "authorId": "devon-sun",
-      "lastUpdated": "2025-08-31"
+      "lastUpdated": "2025-08-30",
+      "publishedDate": "2025-08-30"
     },
     "Web Search/brightdata_proxy.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-08-31"
+      "lastUpdated": "2025-08-31",
+      "publishedDate": "2025-08-31"
     },
-    "Vibe Coding/cursor_custom_modes.mdx": {
+    "Agentic Engineering/cursor_custom_modes.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-09-06"
+      "lastUpdated": "2025-09-06",
+      "publishedDate": "2025-09-06"
     },
     "Data and Memory/supabase_tutorial.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-09-10"
+      "lastUpdated": "2025-09-10",
+      "publishedDate": "2025-09-11"
     },
-    "Vibe Coding/ruler_config.mdx": {
+    "Agentic Engineering/ruler_config.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-09-11"
+      "lastUpdated": "2025-09-11",
+      "publishedDate": "2025-09-11"
     },
-    "Vibe Coding/agents_md.mdx": {
+    "Agentic Engineering/agents_md.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-09-11"
+      "lastUpdated": "2025-09-11",
+      "publishedDate": "2025-09-11"
     },
     "Image and Video/zeabur_seedream4.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-09-16"
+      "lastUpdated": "2025-09-16",
+      "publishedDate": "2025-09-16"
     },
     "Image and Video/.ipynb_checkpoints/nosana_stable_diffusion_tutorial-checkpoint.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-09-29"
+      "lastUpdated": "2025-09-29",
+      "publishedDate": "2025-10-04"
     },
     "Frameworks/nosana_mastra.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-11-04"
+      "lastUpdated": "2025-11-04",
+      "publishedDate": "2025-11-01"
     },
     "Automation/flowithos.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-11-09"
+      "lastUpdated": "2025-11-09",
+      "publishedDate": "2025-11-09"
     },
     "Model Providers/zeabur_ai_hub_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-11-23"
+      "lastUpdated": "2025-11-23",
+      "publishedDate": "2025-11-23"
     },
-    "Vibe Coding/codeaf.mdx": {
+    "Agentic Engineering/codeaf.mdx": {
       "author": "AI Builders Team",
       "lastUpdated": "2026-11-10",
+      "publishedDate": "2026-11-10",
       "difficulty": "beginner",
-      "tags": ["coding-agents", "codeaf", "testing", "code-review"],
+      "tags": [
+        "coding-agents",
+        "codeaf",
+        "testing",
+        "code-review"
+      ],
       "description": "Fix a Python retry helper with CodeAF, verify the task branch, and explore audits, reviews, and agent teams."
     },
-    "Vibe Coding/orca.mdx": {
+    "Agentic Engineering/orca.mdx": {
       "author": "AI Builders Team",
       "lastUpdated": "2026-12-28",
+      "publishedDate": "2026-12-28",
       "difficulty": "beginner",
-      "tags": ["coding-agents", "orca", "worktrees", "codex", "claude-code"],
+      "tags": [
+        "coding-agents",
+        "orca",
+        "worktrees",
+        "codex",
+        "claude-code"
+      ],
       "description": "Install Orca, split a shipping feature across Claude Code and Codex in separate git worktrees, review the diffs, and merge the results."
     },
-    "Vibe Coding/qoder-tutorial.mdx": {
+    "Agentic Engineering/qoder-tutorial.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-11-25"
+      "lastUpdated": "2025-11-25",
+      "publishedDate": "2025-11-25"
     },
-    "Vibe Coding/qoderwork-qoder.mdx": {
+    "Agentic Engineering/qoderwork-qoder.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-06-04"
+      "lastUpdated": "2026-06-04",
+      "publishedDate": "2026-06-04"
     },
     "Automation/anygen.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-12-07"
+      "lastUpdated": "2025-12-07",
+      "publishedDate": "2025-12-07"
     },
     "Frameworks/mcp_apps_tutorial.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-12-09"
+      "lastUpdated": "2025-12-09",
+      "publishedDate": "2025-12-08"
     },
     "Image and Video/nano_banana_pro.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-12-09"
+      "lastUpdated": "2025-12-09",
+      "publishedDate": "2025-12-11"
     },
     "Frameworks/momen.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2025-12-28"
+      "lastUpdated": "2025-12-28",
+      "publishedDate": "2025-12-24"
     },
-    "Vibe Coding/vibe-code-web-search-agent.mdx": {
+    "Agentic Engineering/vibe-code-web-search-agent.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-01-26"
+      "lastUpdated": "2026-01-26",
+      "publishedDate": "2026-01-26"
     },
-    "Vibe Coding/insforge.mdx": {
+    "Agentic Engineering/insforge.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-02-10"
+      "lastUpdated": "2026-02-10",
+      "publishedDate": "2026-02-08"
     },
     "Frameworks/acontext.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-02-13"
+      "lastUpdated": "2026-02-13",
+      "publishedDate": "2026-02-13"
     },
     "Browser Use/actionbook.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-02-13"
+      "lastUpdated": "2026-02-13",
+      "publishedDate": "2026-02-13"
     },
     "Image and Video/seedance_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-02-15"
+      "lastUpdated": "2026-02-15",
+      "publishedDate": "2026-02-15"
     },
     "Frameworks/openclaw.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-02-22"
+      "lastUpdated": "2026-02-22",
+      "publishedDate": "2026-02-22"
     },
     "Audio/fish_audio_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-03-03"
+      "lastUpdated": "2026-03-03",
+      "publishedDate": "2026-03-03"
     },
     "Model Providers/wavespeed.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-03-03"
+      "lastUpdated": "2026-03-03",
+      "publishedDate": "2026-01-19"
     },
     "Data and Memory/tidb_cloud_zero.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-03-06"
+      "lastUpdated": "2026-03-06",
+      "publishedDate": "2026-03-08"
     },
     "Automation/qoderwork.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-03-12"
+      "lastUpdated": "2026-03-12",
+      "publishedDate": "2026-03-12"
     },
     "Data and Memory/mem9_for_openclaw.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-03-15"
+      "lastUpdated": "2026-03-15",
+      "publishedDate": "2026-03-15"
     },
     "Frameworks/elizaos.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-03-21"
+      "lastUpdated": "2026-03-21",
+      "publishedDate": "2026-03-21"
     },
     "Automation/openclaw.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-03-22"
+      "lastUpdated": "2026-03-22",
+      "publishedDate": "2026-03-22"
     },
     "Frameworks/qwen_cloud_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-04-30"
+      "lastUpdated": "2026-04-30",
+      "publishedDate": "2026-04-30"
     },
     "Model Providers/sensenova_tutorial.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-06-12"
+      "lastUpdated": "2026-06-12",
+      "publishedDate": "2026-06-09"
     },
     "Web Search/oxylabs_web_scraper.ipynb": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-06-21"
+      "lastUpdated": "2026-06-21",
+      "publishedDate": "2026-06-18"
     },
     "Frameworks/harness2_tutorial.mdx": {
       "author": "AI Builders Team",
       "lastUpdated": "2026-10-26",
+      "publishedDate": "2026-10-26",
       "difficulty": "intermediate",
       "tags": [
         "agents",
@@ -275,7 +346,7 @@
   },
   "folderOrder": [
     "Overview",
-    "Vibe Coding",
+    "Agentic Engineering",
     "Automation",
     "Web Search",
     "Image and Video",
@@ -288,11 +359,12 @@
     "Fine Tuning"
   ],
   "_instructions": {
-    "description": "This file allows you to manually override authorId and lastUpdated metadata for tutorials.",
+    "description": "This file allows you to manually override authorId, publishedDate, and lastUpdated metadata for tutorials.",
     "usage": "Add entries using the tutorial path (relative to tutorials directory) as the key. Use authorId to reference authors from authorId-metadata.json.",
     "example": {
       "SectionName/tutorial_file.ipynb": {
         "authorId": "devon-sun",
+        "publishedDate": "2025-01-01",
         "lastUpdated": "2025-01-01"
       }
     }

@@ -80,7 +80,7 @@ export function extractTutorialPath(urlPath: string): string | null {
 export const categoryTranslations: Record<string, Record<string, string>> = {
   'ja-jp': {
     'Overview': '概要',
-    'Vibe Coding': 'Vibe Coding',
+    'Agentic Engineering': 'Agentic Engineering',
     'Automation': '自動化',
     'Web Search': 'ウェブ検索',
     'Image And Video': '画像と動画',
@@ -100,7 +100,7 @@ export const categoryTranslations: Record<string, Record<string, string>> = {
   },
   'ja': {
     'Overview': '概要',
-    'Vibe Coding': 'Vibe Coding',
+    'Agentic Engineering': 'Agentic Engineering',
     'Automation': '自動化',
     'Web Search': 'ウェブ検索',
     'Image And Video': '画像と動画',

@@ -53,6 +53,7 @@ export interface TutorialMetadata {
   authorUrl?: string;
   authorId?: string;
   lastUpdated: string;
+  publishedDate?: string;
   tags?: string[];
   difficulty?: 'beginner' | 'intermediate' | 'advanced';
   masked?: boolean;
