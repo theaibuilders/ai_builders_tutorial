@@ -1,0 +1,300 @@
+# Orca: Run Parallel Coding Agents in Isolated Git Worktrees
+
+[Orca](https://orca.dev) is an open-source agent IDE from Stably. It runs Claude Code, Codex, and other coding-agent CLIs side by side, each in its own git worktree, on your desktop, a remote machine, or a paired phone. Orca is not a model provider: it launches the agent CLIs you already signed in to. The project uses the MIT license. [Project source](https://github.com/stablyai/orca).
+
+In this tutorial, you will install Orca, connect Claude Code and Codex, split one shipping-rate feature across those two agents in separate worktrees, review their diffs, and merge the results onto one branch. Then you will set up a small Orca Bot that can take work from chat, email, or a schedule.
+
+![Orca desktop window with a bot chat, a combined diff, and the mobile companion showing the same fix.](/products/orca/orca-hero.webp)
+
+*Official Orca product image from the [stablyai/orca README](https://github.com/stablyai/orca), captured December 28, 2026. The checkout project and pull request in the image are product examples.*
+
+## Before You Start
+
+- macOS 13.4 or later, Windows 10/11, or Linux. Orca also ships a mobile companion for iOS and Android.
+- Git, Python 3, and a terminal.
+- Claude Code and Codex installed and signed in on the same machine. Each agent uses its own subscription or API billing.
+- Optional: the [Orca mobile app](https://orca.dev/docs/mobile) if you want to watch agents from your phone.
+
+**Version note:** This guide was researched on December 28, 2026 against [Orca's docs](https://orca.dev/docs), the [install guide](https://orca.dev/docs/install), and GitHub release [`v1.4.324`](https://github.com/stablyai/orca/releases/tag/v1.4.324). The starter repository, failing placeholder test, and the later two-branch merge were checked locally. Paid Claude Code and Codex sessions were not executed for this tutorial; their launch steps were checked against Orca's agent docs.
+
+## 1. Install Orca and the Agent CLIs
+
+Download the desktop app from [orca.dev/download](https://orca.dev/download), or use a package manager.
+
+On macOS with Homebrew, always use the full cask name. Bare `orca` is an unrelated Plotly cask:
+
+```bash
+brew install --cask stablyai/orca/orca
+```
+
+Direct builds:
+
+- [macOS Apple Silicon](https://github.com/stablyai/orca/releases/latest/download/orca-macos-arm64.dmg)
+- [macOS Intel](https://github.com/stablyai/orca/releases/latest/download/orca-macos-x64.dmg)
+- [Windows installer](https://github.com/stablyai/orca/releases/latest/download/orca-windows-setup.exe)
+- [Linux AppImage](https://github.com/stablyai/orca/releases/latest/download/orca-linux.AppImage)
+
+On Linux, make the AppImage executable before the first run:
+
+```bash
+chmod +x orca-linux.AppImage
+./orca-linux.AppImage
+```
+
+Debian and Fedora packages are on the [GitHub Releases](https://github.com/stablyai/orca/releases/latest) page. See [Install](https://orca.dev/docs/install) for update behavior on each Linux package.
+
+Install and sign in to the two agents this tutorial uses. Follow each vendor's current installer, then confirm the CLIs:
+
+```bash
+# Claude Code — https://code.claude.com/docs/en/setup
+curl -fsSL https://claude.ai/install.sh | bash
+claude --version
+
+# Codex — https://github.com/openai/codex
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+codex --version
+```
+
+On Windows, use Anthropic's PowerShell installer and OpenAI's `irm https://chatgpt.com/codex/install.ps1 | iex`. After install, run `claude` and `codex` once in a regular terminal and finish each sign-in. Orca reuses those existing logins.
+
+On first launch, Orca asks for home-directory access, offers to import `~/.claude`, `~/.codex`, and Ghostty settings if they exist, then shows an empty landing screen. Open **Settings → Agents** and click **Refresh** if either CLI is missing. If a binary lives outside `PATH`, expand that agent's row and set the full path in **Command**. [Claude Code in Orca](https://orca.dev/docs/agents/claude-code), [Codex in Orca](https://orca.dev/docs/agents/codex).
+
+Orca's default agent permissions currently pass each CLI's bypass flag, such as `--dangerously-skip-permissions` for Claude and `--dangerously-bypass-approvals-and-sandbox` for Codex. A worktree isolates files; it is not a security sandbox. For this tutorial, set **Settings → Agents → Agent Permissions** to **Manual** unless you intentionally want the agents to run commands without asking. [Supported agents](https://orca.dev/docs/agents/supported).
+
+Register the Orca CLI under **Settings → General → Orca CLI**, then check that it can reach the running app.
+
+On macOS and Windows:
+
+```bash
+command -v orca
+orca status --json
+```
+
+On Linux the command is `orca-ide`, because GNOME's screen reader already owns `/usr/bin/orca`:
+
+```bash
+command -v orca-ide
+orca-ide status --json
+```
+
+Inside Orca's own terminals, bare `orca` still works on Linux. If the app is closed, `orca open --json` starts it without taking keyboard focus. [CLI overview](https://orca.dev/docs/cli/overview).
+
+## 2. Create a Small Repository with a Placeholder Shipping Helper
+
+Use a separate practice repository. The helper currently returns a flat `$9.99` for every checkout. The real rules live in the README you will add next.
+
+```bash
+mkdir orca-shipping-demo
+cd orca-shipping-demo
+git init -b main
+printf '__pycache__/\n' > .gitignore
+
+cat > shipping.py <<'PY'
+def shipping_cost(subtotal, country):
+    """Return the shipping cost in USD for a checkout."""
+    return 9.99
+PY
+
+cat > test_shipping.py <<'PY'
+import unittest
+
+from shipping import shipping_cost
+
+
+class ShippingTests(unittest.TestCase):
+    def test_flat_rate_placeholder(self):
+        self.assertEqual(shipping_cost(20, "US"), 9.99)
+
+
+if __name__ == "__main__":
+    unittest.main()
+PY
+
+cat > README.md <<'EOF'
+# Shipping checkout helper
+
+`shipping_cost(subtotal, country)` returns the shipping cost in USD.
+
+Rules:
+
+- United States (`US`): 5.99, or free when `subtotal` is at least 50
+- Canada (`CA`): 12.99, or free when `subtotal` is at least 75
+- Any other country: 19.99, never free
+- Country codes are case-insensitive and may include surrounding spaces
+- Reject a negative `subtotal` with `ValueError`
+- Reject a missing or blank `country` with `ValueError`
+- Keep the public signature `shipping_cost(subtotal, country)`
+- Use only the Python standard library
+EOF
+
+python3 -m unittest -v
+```
+
+The starter should report **one passing placeholder test**. That test only locks in the current flat rate. It does not check destinations, free-shipping thresholds, or validation.
+
+Record the starting point:
+
+```bash
+git add .gitignore shipping.py test_shipping.py README.md
+git commit -m "Add shipping helper stub and placeholder test"
+```
+
+In Orca, click **Add project** and select this folder. Orca reads the repository's git state and uses the default branch as the base ref for new worktrees. You can change that later in the repository settings. [Your first 3-agent session](https://orca.dev/docs/first-session).
+
+## 3. Split the Feature Across Two Worktrees
+
+Orca gives every task its own on-disk git worktree, branch, and agent session. That is what lets Claude Code and Codex edit the same repository at the same time without sharing a working tree. [Worktrees](https://orca.dev/docs/model/worktrees).
+
+![Orca Create worktree dialog with project, host, agent, and task-name fields.](/products/orca/orca-worktrees.webp)
+
+*Official Orca image of the worktree composer, from the [project README](https://github.com/stablyai/orca). Create one worktree per agent, both from the same base ref.*
+
+Create the first worktree:
+
+1. Click **+** next to the repository name.
+2. Name the workspace `shipping-rates`.
+3. Confirm **Branch from** is the repository base ref, usually `main` or `origin/main`.
+4. Choose **Claude Code**.
+5. Submit. Orca creates a real git worktree, checks out a new branch, and launches the agent.
+
+Create the second worktree the same way, named `shipping-tests`, with **Codex**.
+
+You can also create both worktrees from a terminal after `orca repo list --json` shows the repository id:
+
+```bash
+orca worktree create --repo id:REPLACE-WITH-REPO-ID --name shipping-rates --json
+orca worktree create --repo id:REPLACE-WITH-REPO-ID --name shipping-tests --json
+```
+
+On Linux, use `orca-ide` in your own shell. Then launch Claude Code in the first worktree and Codex in the second from each workspace's agent picker.
+
+Send Claude Code this prompt in `shipping-rates`:
+
+```text
+Implement shipping_cost in shipping.py using the rules in README.md. Keep the public signature shipping_cost(subtotal, country). Reject a negative subtotal and a missing or blank country with ValueError before using the values. Treat country codes as case-insensitive and ignore surrounding spaces. US costs 5.99, or 0 when subtotal is at least 50. CA costs 12.99, or 0 when subtotal is at least 75. Every other country costs 19.99 and is never free. Use only the Python standard library. Do not edit test_shipping.py or README.md. When you finish, run python3 -m py_compile shipping.py and summarize the rules you implemented. Leave committing and merging to me.
+```
+
+Send Codex this prompt in `shipping-tests`:
+
+```text
+Replace the placeholder tests in test_shipping.py with unittest coverage for the rules in README.md. Keep importing shipping_cost from shipping. Cover US and CA rates below the free-shipping thresholds, free shipping at 50 for US and 75 for CA, a non-US/CA country that stays 19.99 even for a large subtotal, a lowercase country code, a negative subtotal, and a blank country. Do not edit shipping.py or README.md. The current shipping.py still returns a flat 9.99, so these tests are expected to fail in this worktree until the implementation lands. Run python3 -m unittest -v, report which tests fail, and leave committing and merging to me.
+```
+
+The two prompts keep the file split clean: Claude owns `shipping.py`, Codex owns `test_shipping.py`. Each worktree has its own copy of both files, so Codex can write tests against the README without waiting for Claude's implementation.
+
+## 4. Watch Both Agents and Review the Diffs Side by Side
+
+Each worktree keeps its own tabs. The sidebar shows a spinner while an agent is working, an amber question mark when it is waiting on you, and an emerald dot when it is done. Jump between worktrees from the sidebar or with the Jump Palette (`Cmd-K` on macOS, `Ctrl-K` on Windows and Linux). [First session](https://orca.dev/docs/first-session).
+
+To compare the two results, open each worktree's diff against its start-from ref. Drag a diff tab to a pane edge to put the implementation and the tests side by side. [Tabs, panes, and splits](https://orca.dev/docs/model/tabs-panes-splits), [diff viewer](https://orca.dev/docs/review/diff-viewer).
+
+![Orca split panes with an agent terminal, browser, shell, and file diff.](/products/orca/orca-splits.webp)
+
+*Official Orca image of split panes, from the [project README](https://github.com/stablyai/orca). Use the same split layout to keep one agent's diff next to the other's.*
+
+In `shipping-rates`, check that `shipping.py`:
+
+- Uses 5.99 / 12.99 / 19.99 and the 50 / 75 free-shipping thresholds
+- Treats `"us"` and `" US "` as the United States
+- Raises `ValueError` for a negative subtotal and a blank country
+- Leaves `test_shipping.py` unchanged
+
+In `shipping-tests`, check that `test_shipping.py` covers those same cases and leaves `shipping.py` unchanged. Failures in that worktree are expected until you merge.
+
+If a diff is close but wrong, use **Annotate AI Diff**. Hover a line, click `+` or press `c`, write the correction, then click **Send to agent** so Orca batches every note into one revision prompt. [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff).
+
+![Orca diff view with a line note sent back to the agent.](/products/orca/orca-review.webp)
+
+*Official Orca image of inline diff notes, from the [project README](https://github.com/stablyai/orca).*
+
+You can also inspect the worktrees with plain git from any terminal. Every Orca worktree is a standard `git worktree`:
+
+```bash
+git worktree list
+git -C "$(git worktree list | awk '/shipping-rates/ {print $1}')" diff
+git -C "$(git worktree list | awk '/shipping-tests/ {print $1}')" diff
+```
+
+If those paths differ on your machine, copy the directories from `git worktree list`.
+
+## 5. Commit Each Worktree, Then Merge the Two Branches
+
+When both diffs look right, commit each worktree in Orca's Source Control panel, or from a terminal inside that worktree. Stage the files, write a message, and commit. Pre-commit hooks still run. [Commit and push from Orca](https://orca.dev/docs/review/commit-push).
+
+![Orca diff beside Source Control, with a generated pull request description.](/products/orca/orca-git.webp)
+
+*Official Orca image of commit and pull-request drafting, from the [project README](https://github.com/stablyai/orca).*
+
+A branch can be checked out in only one worktree, so merge on a third branch instead of forcing `main` into either agent worktree. From the original repository folder:
+
+```bash
+git switch -c shipping-checkout
+git merge --no-ff shipping-rates
+git merge --no-ff shipping-tests
+python3 -m py_compile shipping.py
+python3 -m unittest -v
+```
+
+If Orca named the branches from the workspace titles, those two `git merge` commands match the worktree names above. If a branch name differs, use the names from `git branch`.
+
+All eight tests should pass: US and Canada rates, both free-shipping thresholds, a country that never ships free, a lowercase country code, a negative subtotal, and a blank country. The original placeholder test should be gone.
+
+If both agents edited the same file, Git may stop with a conflict. Orca's Source Control panel shows the in-progress merge and a three-way conflict view. Resolve the files, continue the merge, then rerun the tests. [Diff viewer](https://orca.dev/docs/review/diff-viewer).
+
+After the merged branch is green, you can push it and open a pull request from Orca if the repository has a remote. For this local practice repo, the passing tests are the finish line.
+
+Delete the two agent worktrees only after you have inspected any leftover uncommitted files. Deleting a worktree removes its folder. If Git will not drop an unmerged branch, Orca keeps that branch for review. [Preserved branches](https://orca.dev/docs/model/worktrees).
+
+## 6. Optional: Race Two Agents on the Same Task
+
+The split above is the main exercise. Orca's official first session uses a different pattern: give Claude Code and Codex the **same** prompt in separate worktrees, then keep the stronger diff. [Race three agents](https://orca.dev/docs/recipes/parallel-agents).
+
+That pattern is useful when you want two independent solutions to one bug. The split pattern in this tutorial is useful when the feature has two jobs that can proceed together, such as implementation and tests. In both cases, isolation comes from the worktrees, and you still review before merging.
+
+## 7. Hand Recurring Work to an Orca Bot
+
+Orca Bots are teammates that run on your machine with your Claude Code or Codex login. You can ask one in its Orca chat, or start it from Slack, GitHub, Linear, email, or a schedule. Code changes go to a worker in a new worktree, so the bot does not edit your main checkout. [Bots quickstart](https://orca.dev/docs/bots).
+
+![Orca bot chat with a Needs you question, worker updates, and a linked pull request.](/products/orca/orca-bots.webp)
+
+*Official Orca image of a bot coordinating workers, from the [project README](https://github.com/stablyai/orca). The bug and pull request in the image are product examples.*
+
+Create a practice bot:
+
+1. In the sidebar's **Bots** section, select **+**, then **New bot → Start from scratch**. If Bots is missing, turn on **Settings → Bots → Enable bots**.
+2. Name it `shipping-helper` and describe its job in one sentence, for example: "Watch the shipping helper repo and report failing tests."
+3. Confirm the computer and agent, then select **Create**.
+4. In the bot's chat, send: `Every weekday at 9, run python3 -m unittest -v in orca-shipping-demo and tell me if anything failed. Do not change files unless I ask.`
+
+The bot can turn that into a schedule. You can also ask it to start when mail arrives, after you connect Google from the bot's **Connectors** tab. Chat and schedules work without signing in to Orca. Slack, GitHub, Linear, and webhooks need an Orca sign-in. [Connectors](https://orca.dev/docs/bots/connectors).
+
+A bot works only while its computer is awake and online. By default only you can ask it. If you later add teammates, their requests run with your access on that computer, so read [Bot security](https://orca.dev/docs/bots/security) first and switch the bot to **Ask for approval** when the agent supports it.
+
+For a one-off scheduled prompt that is not a long-lived bot, Orca also has [scheduled automations](https://orca.dev/docs/cli/automations).
+
+## 8. Keep Working from a Phone or Another Machine
+
+Orca can run a worktree on this computer, an SSH host, a paired Remote Orca Server, or a per-workspace cloud VM that you own. [Ways to run Orca](https://orca.dev/docs/ways-to-run).
+
+To follow the shipping work from a phone:
+
+1. Install Orca from the [App Store](https://apps.apple.com/us/app/orca-ide/id6766130217) or [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app).
+2. On desktop, open the pairing flow and treat the pairing code as a secret.
+3. On the phone, choose **Pair** and enter the code.
+
+The mobile companion is in beta. It can show agent status, send a short reply when an agent is waiting, and commit from Source Control. The paired desktop or server remains the source of truth. [Mobile companion](https://orca.dev/docs/mobile).
+
+## Troubleshooting
+
+| Symptom | Next step |
+| --- | --- |
+| `orca` is not found on Linux | Use `orca-ide` in your own shell. `command -v orca` can resolve to the GNOME screen reader |
+| Claude Code or Codex is missing in Orca | Sign in once with `claude` or `codex` in a regular terminal, then **Settings → Agents → Refresh** |
+| An agent cannot find its binary | Expand the agent row in **Settings → Agents** and set the full path in **Command** |
+| `orca status --json` cannot reach the app | Register the CLI in **Settings → General → Orca CLI**, then run `orca open --json` |
+| Codex tests fail in `shipping-tests` | That is expected until you merge `shipping-rates`. Run the suite again on `shipping-checkout` |
+| `git merge` says a branch is already checked out | Merge on a third branch such as `shipping-checkout`, not inside either agent worktree |
+| A worktree is missing `node_modules` or `.env` | New worktrees start as clean checkouts. Share gitignored paths with `.worktreeinclude` or `orca.yaml` |
+| A bot never starts from email or Slack | The bot's computer must be awake. Cloud connectors also need an Orca sign-in |
+
+Use [Orca's install docs](https://orca.dev/docs/install) for platform-specific setup, and the [CLI reference](https://orca.dev/docs/cli/reference) when a command in this guide does not match your installed version. For your next feature, reuse the same loop: give each agent one bounded job, keep those jobs in separate worktrees, review both diffs, and merge only after the combined tests pass.
