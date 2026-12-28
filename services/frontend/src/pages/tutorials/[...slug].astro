@@ -2,7 +2,7 @@
 import TutorialLayout from '../../layouts/TutorialLayout.astro';
 import { extractMarkdownHeadings } from '../../utils/notebook';
 import { scanTutorialsDirectory, findTutorialFile, loadTranslatedTutorial } from '../../utils/fileSystem';
-import { injectLatestTutorials, isOverviewTutorial } from '../../utils/latestTutorials';
+import { getOverviewLastUpdated, injectLatestTutorials, isOverviewTutorial } from '../../utils/latestTutorials';
 import type { TutorialFile, TutorialSection } from '../../types/tutorial';
 
 const LEGACY_CATEGORY = 'Vibe Coding';
@@ -584,7 +584,11 @@ if (slug) {
   if (currentFile?.type === 'markdown' && currentFile.content && isOverviewTutorial(currentFile.path)) {
     currentFile = {
       ...currentFile,
-      content: injectLatestTutorials(currentFile.content, sections, langParam)
+      content: injectLatestTutorials(currentFile.content, sections, langParam),
+      metadata: {
+        ...currentFile.metadata,
+        lastUpdated: getOverviewLastUpdated(currentFile.metadata.lastUpdated, sections, langParam)
+      }
     };
   }
 }
