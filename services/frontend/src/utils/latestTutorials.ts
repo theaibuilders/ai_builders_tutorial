@@ -156,3 +156,22 @@ export function isOverviewTutorial(path: string | undefined): boolean {
   if (!path) return false;
   return /(^|\/)tutorial_overview\.(md|mdx)$/.test(path);
 }
+
+function maxIsoDate(a?: string, b?: string): string | undefined {
+  if (!a) return b;
+  if (!b) return a;
+  return a.localeCompare(b) >= 0 ? a : b;
+}
+
+/**
+ * Overview "Last updated" tracks the newest tutorial shown in Latest Tutorials,
+ * without going backwards if the Overview page itself was edited more recently.
+ */
+export function getOverviewLastUpdated(
+  overviewLastUpdated: string | undefined,
+  sections: TutorialSection[],
+  lang: string = 'en'
+): string {
+  const newestPublished = getLatestTutorials(sections, lang)[0]?.publishedDate;
+  return maxIsoDate(overviewLastUpdated, newestPublished) || overviewLastUpdated || newestPublished || '2025-01-01';
+}
