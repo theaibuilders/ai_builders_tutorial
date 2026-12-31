@@ -1,0 +1,512 @@
+# Cursor Plugins: Package Rules, Skills, Commands, and MCP Servers
+
+[Cursor Plugins](https://github.com/cursor/plugins) package reusable agent setup into a directory you can install, share, and list in a marketplace. A plugin can ship rules, skills, agents, commands, hooks, and MCP servers together, so a teammate gets the same workflow instead of copying files by hand.
+
+In this tutorial, you will inspect the official marketplace repository, install a published plugin, then build a small **PR Ready** plugin that bundles a rule, a skill, a slash command, and the Playwright MCP server. You will validate the manifests against the real schemas, load the plugin locally, and submit it for marketplace review.
+
+## Before You Start
+
+- Cursor installed, with plugin support in **Cursor Settings → Plugins** or **Customize**.
+- Git, Node.js, and a terminal. The official marketplace validator uses Node 22 in CI; Node 18 or later is enough for the checks in this guide.
+- Optional: a GitHub account if you plan to publish a public plugin repository.
+
+**Version note:** This guide was researched on December 31, 2026 against [`cursor/plugins`](https://github.com/cursor/plugins) at commit `af458a9`, the repository schemas, [`scripts/validate-plugins.mjs`](https://github.com/cursor/plugins/blob/main/scripts/validate-plugins.mjs), the [`create-plugin`](https://github.com/cursor/plugins/tree/main/create-plugin) authoring plugin, and the official [`cursor/plugin-template`](https://github.com/cursor/plugin-template). The sample plugin in this tutorial was validated locally with those schemas and with `node scripts/validate-template.mjs`. Installing plugins inside the Cursor UI was checked against the install steps in the official plugin READMEs.
+
+## 1. What Cursor Plugins Are and Why They Matter
+
+A Cursor plugin is a folder with a manifest and one or more components. Cursor discovers those components and loads them for Agent chat, the same way it loads project rules or MCP servers, except the files travel as one installable unit.
+
+The official marketplace lives at [github.com/cursor/plugins](https://github.com/cursor/plugins). Each plugin is a standalone directory with its own `.cursor-plugin/plugin.json` manifest. The root [`.cursor-plugin/marketplace.json`](https://github.com/cursor/plugins/blob/main/.cursor-plugin/marketplace.json) lists every plugin. First-party examples include:
+
+| Plugin | What it ships |
+| --- | --- |
+| [`teaching`](https://github.com/cursor/plugins/tree/main/teaching) | Skills for learning paths and retrospectives |
+| [`cursor-team-kit`](https://github.com/cursor/plugins/tree/main/cursor-team-kit) | Rules, skills, and agents for CI, review, and shipping |
+| [`create-plugin`](https://github.com/cursor/plugins/tree/main/create-plugin) | Skills, a rule, and an agent for scaffolding and reviewing plugins |
+| [`advisor`](https://github.com/cursor/plugins/tree/main/advisor) | A skill, a subagent, and hooks |
+| [`ralph-loop`](https://github.com/cursor/plugins/tree/main/ralph-loop) | Skills plus hooks |
+| [`third_party/github`](https://github.com/cursor/plugins/tree/main/third_party/github) | A remote GitHub MCP server and a plugin variable for a personal access token |
+| [`third_party/playwright`](https://github.com/cursor/plugins/tree/main/third_party/playwright) | A local stdio MCP server launched with `npx` |
+
+Plugins matter when a workflow is more than one file. A skill alone can teach the agent a procedure. A plugin can also attach the rule that keeps the procedure honest, the command that starts it, and the MCP server that supplies live tools.
+
+Cursor also loads **Agent Plugins**, the open standard that uses a root `plugin.json` and packages portable skills and MCP servers. This tutorial builds a **Cursor plugin**, which uses `.cursor-plugin/plugin.json` and can also ship rules, agents, commands, hooks, and variables. See the [Plugins docs](https://cursor.com/docs/plugins).
+
+## 2. Plugin Anatomy, Directory Structure, and Manifest
+
+The official repository README describes this layout:
+
+```text
+plugins/
+├── .cursor-plugin/
+│   └── marketplace.json       # Marketplace manifest (lists all plugins)
+├── plugin-name/
+│   ├── .cursor-plugin/
+│   │   └── plugin.json        # Per-plugin manifest
+│   ├── skills/                # Agent skills (SKILL.md with frontmatter)
+│   ├── rules/                 # Cursor rules (.mdc files)
+│   ├── mcp.json               # MCP server definitions
+│   ├── README.md
+│   ├── CHANGELOG.md
+│   └── LICENSE
+└── ...
+```
+
+The plugin template adds the other default folders Cursor discovers:
+
+```text
+my-plugin/
+├── .cursor-plugin/
+│   └── plugin.json
+├── rules/                     # .mdc files; frontmatter needs description
+├── skills/<skill-name>/SKILL.md
+├── agents/*.md
+├── commands/*.(md|mdc|markdown|txt)
+├── hooks/hooks.json
+├── mcp.json
+├── assets/logo.svg
+├── README.md
+└── LICENSE
+```
+
+Default discovery is enough for those folders. Add explicit paths in `plugin.json` only when you need a non-default location. Paths must be relative and stay inside the plugin directory.
+
+### Manifest fields
+
+The schema is [`schemas/plugin.schema.json`](https://github.com/cursor/plugins/blob/main/schemas/plugin.schema.json) (`https://cursor.com/schemas/cursor-plugin/plugin.json`). The only required field is `name`: lowercase kebab-case, starting and ending with an alphanumeric character, and allowing hyphens and periods.
+
+Useful optional fields from the schema and from real manifests in the repository:
+
+| Field | Role |
+| --- | --- |
+| `displayName` | Human-readable marketplace name |
+| `description` | Short summary of what the plugin does |
+| `version` | Semantic version such as `1.0.0` |
+| `author` | Object with required `name` and optional `email` |
+| `license` | SPDX identifier such as `MIT` |
+| `logo` | Relative path or absolute URL |
+| `keywords`, `category`, `tags` | Marketplace discovery |
+| `homepage`, `repository` | URIs |
+| `minClientVersions` | Per-client minimum versions, or `"never"` to hide the plugin from that client |
+| `skills`, `rules`, `agents`, `commands` | Path or list of paths |
+| `hooks` | Path to a hooks file, or an inline hooks object |
+| `mcpServers` | Path such as `./mcp.json`, an inline config, or an array of either |
+| `variables` | JSON Schema for values the installer must supply |
+
+A real first-party manifest from [`teaching/.cursor-plugin/plugin.json`](https://github.com/cursor/plugins/blob/main/teaching/.cursor-plugin/plugin.json):
+
+```json
+{
+  "name": "teaching",
+  "displayName": "Teaching",
+  "version": "1.0.0",
+  "description": "Skill mapping, practice plans, and learning retrospectives. Builds personalized roadmaps with milestones and practice checkpoints, and runs periodic reviews to adjust based on progress.",
+  "author": {
+    "name": "Cursor",
+    "email": "plugins@cursor.com"
+  },
+  "homepage": "https://github.com/cursor/plugins",
+  "repository": "https://github.com/cursor/plugins",
+  "license": "MIT",
+  "logo": "assets/avatar.png",
+  "keywords": [
+    "teaching",
+    "study-plan",
+    "practice",
+    "feedback",
+    "mentorship"
+  ],
+  "category": "utilities",
+  "tags": [
+    "teaching",
+    "education",
+    "practice"
+  ],
+  "skills": "./skills/"
+}
+```
+
+The marketplace schema is [`schemas/marketplace.schema.json`](https://github.com/cursor/plugins/blob/main/schemas/marketplace.schema.json). Each entry needs `name` and `source`. The marketplace `name` must match `plugin.json`. In `cursor/plugins`, `source` is the plugin directory name, such as `"teaching"` or `"third_party/github"`. The plugin template uses paths such as `"./plugins/starter-simple"`.
+
+### Component formats
+
+These formats come from the `create-plugin` review skill, the plugin template, and files in the official repository.
+
+**Rules** are `.mdc` files. Frontmatter needs `description`. `alwaysApply` and `globs` are optional. Example from [`cursor-team-kit/rules/no-inline-imports.mdc`](https://github.com/cursor/plugins/blob/main/cursor-team-kit/rules/no-inline-imports.mdc):
+
+```mdc
+---
+description: Keep imports at top of file and avoid inline imports
+alwaysApply: true
+---
+
+# No inline imports
+
+Always place imports at the top of the module. Avoid inline imports in function bodies, type annotations, or interface fields unless there is a strict circular-dependency reason and it is documented.
+```
+
+**Skills** live at `skills/<skill-name>/SKILL.md` and need `name` and `description` frontmatter.
+
+**Agents** are markdown files under `agents/` with `name` and `description`. Official agents also use fields such as `model` and `readonly`.
+
+**Commands** are markdown or text files under `commands/` with `name` and `description`. The template command [`deploy-staging.md`](https://github.com/cursor/plugin-template/blob/main/plugins/starter-advanced/commands/deploy-staging.md) is a short numbered procedure the agent can run from `/deploy-staging`.
+
+**Hooks** use `hooks/hooks.json`. Official plugins reference scripts with `${CURSOR_PLUGIN_ROOT}`, as in [`advisor/hooks/hooks.json`](https://github.com/cursor/plugins/blob/main/advisor/hooks/hooks.json):
+
+```json
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": "bash \"${CURSOR_PLUGIN_ROOT}/hooks/mark-pending.sh\""
+      }
+    ]
+  }
+}
+```
+
+**MCP servers** live in `mcp.json`. A remote HTTP server from the GitHub plugin:
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+That plugin also declares `variables` so Cursor can prompt for `GITHUB_PERSONAL_ACCESS_TOKEN`. A local stdio server from the Playwright plugin needs Node.js on `PATH` and uses `-y` so `npx` cannot hang on a confirmation prompt:
+
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}
+```
+
+## 3. Install a Published Plugin
+
+Official plugin READMEs use the same install path. For Playwright:
+
+1. Open **Cursor Settings → Plugins**.
+2. Search for **Playwright**.
+3. Click **Install**.
+
+Or run `/add-plugin playwright` in chat.
+
+You can also open **Customize** in the sidebar, find the plugin, select **Install**, and choose project or user scope. Browse the public catalog at [cursor.com/marketplace](https://cursor.com/marketplace).
+
+To try the authoring helpers from this tutorial, install Create Plugin the same way: open **Cursor Settings → Plugins**, search for **Create Plugin**, and click **Install**, or run `/add-plugin create-plugin` in chat.
+
+That plugin ships:
+
+- Skill `create-plugin-scaffold`: create a plugin under `~/.cursor/plugins/local/<plugin-name>/` by default
+- Skill `review-plugin-submission`: pre-submission quality check
+- Rule `plugin-quality-gates`: keep manifests, paths, and frontmatter valid
+- Agent `plugin-architect`: recommend a component mix for a use case
+
+The Create Plugin README also describes a typical flow that starts with `/create-plugin`. The current plugin tree contains the skills, rule, and agent above. After install, ask Agent to scaffold or review a plugin and confirm the skill it loads.
+
+## 4. Build the PR Ready Plugin
+
+Create a practice plugin named `pr-ready`. It keeps pull requests focused, drafts a review summary, and can open a local page in Playwright when a UI change needs a visual check.
+
+```bash
+mkdir -p pr-ready/.cursor-plugin \
+  pr-ready/rules \
+  pr-ready/skills/prepare-pr \
+  pr-ready/commands \
+  pr-ready/assets
+cd pr-ready
+```
+
+### Manifest
+
+Create `.cursor-plugin/plugin.json`:
+
+```json
+{
+  "name": "pr-ready",
+  "displayName": "PR Ready",
+  "version": "0.1.0",
+  "description": "Prepare a pull request with a hygiene rule, a prepare-pr skill, a slash command, and the Playwright MCP server.",
+  "author": {
+    "name": "Your Name"
+  },
+  "license": "MIT",
+  "keywords": ["pull-request", "review", "playwright", "mcp"],
+  "category": "developer-tools",
+  "tags": ["pull-request", "review", "mcp"],
+  "logo": "assets/logo.svg",
+  "rules": "./rules/",
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "mcpServers": "./mcp.json"
+}
+```
+
+The explicit component paths match the style used by official plugins such as `create-plugin` and `playwright`. You can omit them and rely on default folder discovery.
+
+### Rule
+
+Create `rules/pr-hygiene.mdc`:
+
+```mdc
+---
+description: Keep pull requests small, tested, and described before asking for review
+alwaysApply: true
+---
+
+# PR hygiene
+
+- Keep each pull request focused on one change.
+- Update or add tests when behavior changes.
+- Describe what changed, why, and how it was verified.
+- Do not include secrets, tokens, or unrelated file churn.
+```
+
+### Skill
+
+Create `skills/prepare-pr/SKILL.md`:
+
+```markdown
+---
+name: prepare-pr
+description: Prepare the current branch for review. Use when the user asks to open, draft, or tidy a pull request.
+---
+
+# Prepare a pull request
+
+## When to use
+
+- Before opening a pull request
+- When a branch is ready for review
+- When a pull request description is missing tests or verification notes
+
+## Instructions
+
+1. Inspect `git status`, the current branch, and the diff against the base branch.
+2. Run the project's documented test or lint command if one exists.
+3. Draft a pull request title and body that cover the change, the reason, and how it was verified.
+4. If a local web UI changed, use the Playwright MCP tools to open the page and confirm the visible result.
+5. Do not push, merge, or open the pull request unless the user asked you to.
+```
+
+### Command
+
+Create `commands/prepare-pr.md`:
+
+```markdown
+---
+name: prepare-pr
+description: Draft a pull request summary for the current branch after checking the diff and tests.
+---
+
+# Prepare PR
+
+1. Show the current branch and the files changed against the base branch.
+2. Run the project's test or lint command when one is documented.
+3. Draft a pull request title and description with verification notes.
+4. Stop before pushing or opening the pull request unless the user asked for that.
+```
+
+After the plugin loads, invoke it with `/prepare-pr`.
+
+### MCP server
+
+Create `mcp.json` with the same Playwright server the official plugin uses:
+
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}
+```
+
+The first launch downloads Playwright browser binaries and needs network access. Later launches reuse the cache. No API key is required.
+
+### Logo, README, and license
+
+Add a committed logo and point `logo` at it with a relative path. A minimal SVG is enough:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PR Ready">
+  <rect width="64" height="64" rx="12" fill="#111827"/>
+  <path d="M18 20h20a8 8 0 0 1 8 8v16" fill="none" stroke="#F9FAFB" stroke-width="4"/>
+  <circle cx="18" cy="20" r="5" fill="#34D399"/>
+  <circle cx="46" cy="44" r="5" fill="#60A5FA"/>
+</svg>
+```
+
+Save that file as `assets/logo.svg`. Then add a `README.md` that states the purpose, local install path, and components, plus an MIT `LICENSE`. Marketplace plugins must be open source, and reviewers read the README.
+
+The finished tree:
+
+```text
+pr-ready/
+├── .cursor-plugin/
+│   └── plugin.json
+├── assets/
+│   └── logo.svg
+├── commands/
+│   └── prepare-pr.md
+├── rules/
+│   └── pr-hygiene.mdc
+├── skills/
+│   └── prepare-pr/
+│       └── SKILL.md
+├── mcp.json
+├── README.md
+└── LICENSE
+```
+
+If you would rather start from a maintained scaffold, generate a repository from [cursor/plugin-template](https://github.com/cursor/plugin-template/generate). Use `plugins/starter-simple` for rules and skills only, or `plugins/starter-advanced` for rules, skills, agents, commands, hooks, MCP, and scripts. For a single-plugin repository, the template README says to move the plugin contents to the repository root, keep one `.cursor-plugin/plugin.json`, and remove `.cursor-plugin/marketplace.json`.
+
+## 5. Validate and Test Locally
+
+### Schema and template checks
+
+From a clone of the official marketplace repository:
+
+```bash
+git clone https://github.com/cursor/plugins.git
+cd plugins
+npm install --no-save ajv ajv-formats
+node scripts/validate-plugins.mjs
+```
+
+That script validates `.cursor-plugin/marketplace.json`, checks that every `source` directory contains `.cursor-plugin/plugin.json`, validates each manifest against `schemas/plugin.schema.json`, and requires marketplace `name` to match the plugin `name`. On December 31, 2026 it printed `All plugins validated successfully.`
+
+For a plugin you are authoring from the template, run:
+
+```bash
+node scripts/validate-template.mjs
+```
+
+That checker confirms kebab-case names, matching marketplace entries, relative paths, and required frontmatter: `description` on rules, and `name` plus `description` on skills, agents, and commands. Missing `hooks/hooks.json` or `mcp.json` is a warning, because those files are needed only when the plugin uses hooks or MCP.
+
+The PR Ready plugin in this tutorial passed both the official plugin schema and `validate-template.mjs`. The template script reported one expected warning: `pr-ready: no hooks/hooks.json file found (only needed when using hooks).`
+
+You can also ask Agent to run the Create Plugin review skill:
+
+```text
+Review the pr-ready plugin for marketplace readiness. Check the manifest, component frontmatter, discovery paths, and README.
+```
+
+### Load the plugin in Cursor
+
+Copy the plugin into Cursor's local plugin directory. Copy the files; do not symlink a repository that lives elsewhere on disk. Cursor loads a symlink under `~/.cursor/plugins/local` only when the target resolves to a directory inside that folder.
+
+```bash
+mkdir -p ~/.cursor/plugins/local
+rm -rf ~/.cursor/plugins/local/pr-ready
+cp -R /path/to/pr-ready ~/.cursor/plugins/local/pr-ready
+```
+
+Then:
+
+1. Restart Cursor, or run **Developer: Reload Window**.
+2. Open **Customize** and confirm the hygiene rule, `prepare-pr` skill, `prepare-pr` command, and Playwright MCP server.
+3. In a git repository, run `/prepare-pr` and confirm the agent inspects the branch and drafts a summary without pushing.
+
+On Enterprise, an admin must allow local plugin imports under **Dashboard → Settings → Marketplace and plugins**. If a marketplace plugin with the same name is already installed, remove or rename one copy while you test.
+
+Hosted Cloud Agents load plugins installed for the account and team. Local plugins in `~/.cursor/plugins/local` load in the editor and the legacy CLI (`cursor-agent`) when local imports are allowed.
+
+## 6. Install, Share, and Publish
+
+### Share with a team
+
+Teams and Enterprise plans can import a Git repository as a team marketplace:
+
+1. Open **Dashboard → Plugins & MCPs**.
+2. Under **Team marketplaces**, click **New marketplace**.
+3. Choose **Import from a repository** and paste the repository URL.
+4. Add plugins from that repository, set marketplace access, and save.
+
+A multi-plugin repository needs `.cursor-plugin/marketplace.json` at the root. Example from the plugin template:
+
+```json
+{
+  "name": "cursor-plugin-starters",
+  "owner": {
+    "name": "Your Org",
+    "email": "plugins@example.com"
+  },
+  "metadata": {
+    "description": "Starter marketplace template for Cursor plugins",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "starter-simple",
+      "source": "./plugins/starter-simple",
+      "description": "Minimal plugin with rules and skills only"
+    }
+  ]
+}
+```
+
+Admins can set each plugin to Default Off, Default On, or Required. Members then install Default Off plugins from **Customize**.
+
+### Publish to the Cursor Marketplace
+
+1. Push the plugin to a public Git repository. Marketplace plugins must be open source.
+2. Confirm the submission checklist:
+   - Valid `.cursor-plugin/plugin.json` with a unique kebab-case `name`
+   - Clear `description`
+   - Valid component files and frontmatter
+   - Logo committed and referenced by a relative path, if you provide one
+   - `README.md` that documents usage and configuration
+   - Every `${VAR}` used in `mcp.json` declared in the manifest `variables` schema
+   - Relative manifest paths only
+   - Local test completed
+   - Multi-plugin repositories include `.cursor-plugin/marketplace.json` with unique names
+3. Sign in and submit the repository at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish).
+4. Wait for manual review. Cursor reviews the first listing and later updates.
+
+The plugin template README also lists a repository link ready for submission to the Cursor team. Use the publish page as the current public submission path, and keep the checklist above with the pull request or form.
+
+### Contribute to `cursor/plugins`
+
+Third-party plugins in the official marketplace repository live under `third_party/<name>/`. A new listing adds that folder, a marketplace entry, and a README table row. The repository can auto-merge a tightly scoped MCP-only submission after validation and review-bot tests; anything with skills, rules, hooks, commands, or agents waits for a person. See the [auto-merge notes](https://github.com/cursor/plugins#auto-merging-new-third-party-plugins) and run:
+
+```bash
+node scripts/check-new-plugin-pr.mjs origin/main <head>
+```
+
+from a clone of `cursor/plugins` when you want to preview that check.
+
+## Troubleshooting
+
+| Symptom | Next step |
+| --- | --- |
+| `plugin.json` fails schema validation | `name` must be lowercase kebab-case. Remove unknown fields; the schema sets `additionalProperties` to `false` |
+| Marketplace validation says the name does not match | Make `.cursor-plugin/marketplace.json` `name` identical to `plugin.json` `name` |
+| A skill or command does not appear | Confirm `SKILL.md` or the command file has `name` and `description` frontmatter, then reload the window |
+| A rule is ignored | Add `description` frontmatter. Use `alwaysApply: true` or `globs` if the rule should attach automatically |
+| Playwright MCP fails to start | Install Node.js, keep `npx` on `PATH`, and leave `"-y"` in `args` so the first launch is non-interactive |
+| `${GITHUB_PERSONAL_ACCESS_TOKEN}` is empty | Declare the variable in `plugin.json` `variables` and set it when installing the plugin |
+| Local plugin does not load | Copy the folder to `~/.cursor/plugins/local/<plugin-name>/`. Replace a symlink that points outside that directory. On Enterprise, ask an admin to allow local plugin imports |
+| `validate-template.mjs` warns about missing `mcp.json` | Safe to ignore when the plugin has no MCP server |
+
+## Conclusion
+
+Cursor Plugins turn a working agent setup into something you can install, version, and review. Start from the official marketplace or the plugin template, keep the component set small, validate the manifests, load the plugin from `~/.cursor/plugins/local`, and publish only after the README, license, and local checks are in place.
+
+Use [`cursor/plugins`](https://github.com/cursor/plugins) as the source of truth for manifests and real plugin layouts, [`cursor/plugin-template`](https://github.com/cursor/plugin-template) when you want a starter repository, and the [Create Plugin](https://github.com/cursor/plugins/tree/main/create-plugin) skills when you want Agent to scaffold or review the next plugin.

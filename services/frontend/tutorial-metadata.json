@@ -77,7 +77,7 @@
     },
     "Overview/tutorial_overview.mdx": {
       "authorId": "devon-sun",
-      "lastUpdated": "2026-12-28",
+      "lastUpdated": "2026-12-31",
       "publishedDate": "2025-09-02"
     },
     "Frameworks/vercel_ai_sdk.mdx": {
@@ -196,6 +196,20 @@
         "claude-code"
       ],
       "description": "Install Orca, split a shipping feature across Claude Code and Codex in separate git worktrees, review the diffs, and merge the results."
+    },
+    "Agentic Engineering/cursor_plugins.mdx": {
+      "author": "AI Builders Team",
+      "lastUpdated": "2026-12-31",
+      "publishedDate": "2026-12-31",
+      "difficulty": "beginner",
+      "tags": [
+        "cursor",
+        "plugins",
+        "marketplace",
+        "mcp",
+        "skills"
+      ],
+      "description": "Build a Cursor plugin with a rule, skill, command, and MCP server, validate it locally, and publish it to the marketplace."
     },
     "Automation/anygen.mdx": {
       "authorId": "devon-sun",
