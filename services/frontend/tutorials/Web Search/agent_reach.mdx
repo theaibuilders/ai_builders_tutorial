@@ -1,0 +1,451 @@
+# Agent-Reach: Give Coding Agents Read and Search Access Across the Web
+
+[Agent-Reach](https://github.com/Panniantong/Agent-Reach) (the project also writes the name as **Agent Reach**) is a free, MIT-licensed CLI that lets local coding agents search and read public content on GitHub, YouTube, Reddit, X, and other platforms. One command, `agent-reach`, returns the same JSON shape for every channel, so Cursor, Claude Code, Codex, and similar agents can gather sources without a separate paid API for each site.
+
+In this tutorial, you will install Agent-Reach from the official GitHub release, check which channels work on your machine, connect the agent skill to Cursor, Claude Code, and Codex, then build a **trend scout** that pulls recent public posts on a topic and writes a cited Markdown brief.
+
+## Before You Start
+
+- Python 3.10 or later, a terminal, and network access.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) to install the CLI. The installer can add uv if it is missing.
+- A coding agent that can run local commands: Cursor, Claude Code, Codex, OpenClaw, or another agent that reads skills or shells out.
+- Optional: a secondary account on Reddit or X if you later add those channels. Agent-Reach is read-only; it never posts, comments, likes, or messages.
+- Optional: a Groq or OpenAI key only if you want YouTube or Xiaoyuzhou speech-to-text.
+
+**Version note:** This guide was researched on January 1, 2027 against [`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach) at commit [`6b0b283ef90c6078ba1e49d84bfd8b1b24b05722`](https://github.com/Panniantong/Agent-Reach/commit/6b0b283ef90c6078ba1e49d84bfd8b1b24b05722), the English README [`docs/README_en.md`](https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md), [`docs/install.md`](https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md), [`docs/troubleshooting.md`](https://github.com/Panniantong/Agent-Reach/blob/main/docs/troubleshooting.md), the packaged skill, and CLI source. The latest GitHub release at that time was [`v1.6.3`](https://github.com/Panniantong/Agent-Reach/releases/tag/v1.6.3). Local install, `setup`, `doctor`, `check`, GitHub search/read, YouTube search, web search/read, and V2EX hot were executed on Linux. Reddit site search, X search, and YouTube video reads depend on the current network and login state; those commands and error codes were checked against the live CLI.
+
+## 1. What Agent-Reach Is and Why It Matters
+
+Most coding agents already have some web search. They still stall on community threads, video transcripts, GitHub issue discussions, and login-walled pages. Agent-Reach fills that gap with one local CLI:
+
+- **One entry point.** Agents run `agent-reach <channel> <action>` or `agent-reach read <url>` and parse one JSON object.
+- **No per-platform paid API required for the open-source CLI.** GitHub, YouTube search, web search, and V2EX work after install with no login. Optional channels add Reddit, LinkedIn, XiaoHongShu, and others. Experimental channels cover X, Facebook, and Instagram.
+- **Read-only.** The skill forbids writes. Logins stay on your machine.
+- **Agent-native.** `setup` writes a skill at `~/.agents/skills/agent-reach/SKILL.md` and links it into Cursor, Claude Code, and other agents it finds.
+
+The open-source channels in this release:
+
+| Channel | Level | What it does | Needs |
+| --- | --- | --- | --- |
+| `github` | default | Search repos; read a repo/README; read issues and PRs with comments | Nothing |
+| `youtube` | default | Video info, search, subtitles, speech-to-text | Nothing for search/read/subtitles; speech-to-text needs a Groq or OpenAI key |
+| `web` | default | Web search and page reading when the agent's own tools fail | Nothing |
+| `v2ex` | default | Hot topics, nodes, topics with replies, users | Nothing |
+| `bilibili` | default | Search, video info, trending, subtitles | Nothing for search/read; subtitles may need a login |
+| `reddit` | optional | Search posts, read text/comments, browse a subreddit | Add the channel; login only if the selected path requires it |
+| `linkedin` | optional | Search jobs, read job details | Public jobs need nothing; in-site search needs a login |
+| `xiaohongshu` | optional | Search notes, read text, view comments | Login |
+| `xueqiu` | optional | Quotes, stock search, hot posts, hot stocks | Quotes need nothing; community actions need a login |
+| `boss` | optional | Job and JD search | Login |
+| `xiaoyuzhou` | optional | Podcast transcription | Groq key |
+| `twitter` | experimental | Search tweets, profiles, user tweets, threads | Login for site actions |
+| `facebook` | experimental | Search, profiles | Login |
+| `instagram` | experimental | User search, profiles, user posts | Login |
+
+**default** channels turn on during `setup`. You can remove one, and later updates will not add it back. **optional** channels stay off until you run `agent-reach add <channel>`. **experimental** channels work, but those platforms fight automation harder and can break.
+
+The only official website and hosted remote MCP is [agent-reach.ai](https://agent-reach.ai). Lookalike domains are unrelated. The PyPI package named `agent-reach` is a different project; do not install it with `pip`.
+
+## 2. Install Agent-Reach and Check Channel Health
+
+The official install path is the GitHub release zip, then `setup`. Do not run `pip install agent-reach`.
+
+If `uv` is missing:
+
+```bash
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Windows
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Then install and set up:
+
+```bash
+uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+agent-reach setup
+```
+
+If the shell cannot find `agent-reach`, run `uv tool update-shell` and open a new terminal. Confirm the install:
+
+```bash
+agent-reach version
+agent-reach help
+```
+
+`version` prints JSON. On January 1, 2027 a fresh install reported `"version": "1.6.3"` and `"install_method": "uv"`. `help` lists the management commands: `setup`, `add`, `remove`, `login`, `logout`, `browser`, `skill`, `doctor`, `check`, `update`, `configure`, and `uninstall`.
+
+You can also hand the install to an agent:
+
+```text
+Install Agent Reach: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md
+```
+
+`setup` turns on the default channels and places the skill. `setup --text` prints the capability table the program generates. Prefer `doctor` and `channels` when you want a machine-readable or English status view.
+
+### What works out of the box
+
+After a successful `setup`, these default channels need no login:
+
+- GitHub search and read
+- YouTube search, video metadata, and subtitles when the video has a track and the network is accepted
+- Web search and page reading
+- V2EX hot topics, nodes, topic reads, and user profiles
+- Bilibili search and video info, if `bili-cli` installed cleanly
+
+These stay off until you add them: Reddit, LinkedIn, XiaoHongShu, Xueqiu, BOSS Zhipin, Xiaoyuzhou, X, Facebook, Instagram.
+
+Optional keys and auth, entered by you in your own terminal, never pasted into chat:
+
+```bash
+agent-reach configure groq-key
+agent-reach configure openai-key
+agent-reach configure github-token
+agent-reach configure proxy
+agent-reach configure browser-port 9333
+```
+
+`github-token` is optional and helps when the public GitHub API rate-limits. `proxy` is for restricted networks; a shell `HTTPS_PROXY` takes precedence. `browser-port` moves the dedicated browser off 9222 when another tool already owns that port.
+
+### Doctor and live checks
+
+`doctor` reads local status and does not go to the network. `check` live-tests a channel.
+
+```bash
+agent-reach doctor --text
+agent-reach check github --text
+agent-reach check youtube --search --text
+agent-reach check web --search --text
+agent-reach channels github youtube reddit twitter web
+```
+
+On the research machine after `setup` and live checks, `doctor --text` looked like this:
+
+```text
+Agent Reach 1.6.3
+
+ready        github       default
+unverified   youtube      default       agent-reach check youtube
+unverified   web          default       agent-reach check web
+unverified   v2ex         default       agent-reach check v2ex
+needs_setup  bilibili     default       bili-cli not installed: run `agent-reach add bilibili`
+not_added    reddit       optional      agent-reach add reddit
+not_added    twitter      experimental  agent-reach add twitter
+```
+
+Statuses you will see:
+
+| Status | Meaning |
+| --- | --- |
+| `not_added` | Optional or experimental channel is off |
+| `needs_setup` | A tool, key, or browser piece is missing |
+| `needs_login` | The last live check failed only on login |
+| `unverified` | Set up, but no live check in the last 24 hours |
+| `search_ready` | Search returned results in the last 24 hours; other actions still need their own checks |
+| `ready` | Recorded live checks passed in the last 24 hours |
+| `cooldown` | A rate limit is still active |
+| `broken` | The last live check failed for another reason |
+
+`regressed: true` on a channel means an action passed last time and fails now. After `check github --text`, GitHub reported `2/2 actions working`. `check youtube --search --text` and `check web --search --text` each reported `1/1 actions working`.
+
+If Bilibili shows `needs_setup`, rerun `agent-reach add bilibili`. A failed private `bili-cli` install does not block GitHub, YouTube, web, or V2EX.
+
+### Add Reddit or X when you need site search
+
+Public web fallback can try Reddit and X before those channels are added. On some networks that fallback returns no usable body. Site search needs the channel tools:
+
+```bash
+agent-reach add reddit
+agent-reach add twitter
+agent-reach doctor --text
+```
+
+`add` installs Node.js, OpenCLI, and the dedicated browser pieces the channel needs, without an admin password. Reddit search on a blocked network can still return `UPSTREAM_BROKEN` with a network-security 403; that is not an expired login. X site search returns `NEED_LOGIN` until you sign in:
+
+```bash
+agent-reach login twitter
+```
+
+`login` opens Agent-Reach's dedicated browser. You sign in yourself. The agent never logs in for you and never asks for a password. Prefer a secondary account; platforms may restrict accounts used for automation. The dedicated browser is separate from your everyday Chrome, runs headless for queries, and closes after 10 idle minutes.
+
+## 3. Connect Agent-Reach to Coding Agents
+
+Local agents use the skill that `setup` installs. `setup` writes one real copy at `~/.agents/skills/agent-reach/SKILL.md`.
+
+| Agent | How it finds the skill |
+| --- | --- |
+| Codex | Reads `~/.agents/skills` natively when `~/.codex` exists |
+| Cursor | `setup` links `~/.cursor/skills/agent-reach` when `~/.cursor` exists |
+| Claude Code | `setup` links `~/.claude/skills/agent-reach` when `~/.claude` exists |
+| OpenClaw, Gemini CLI, GitHub Copilot, Windsurf, Hermes | Linked into that agent's skills folder when its config folder exists |
+| Any other agent | `agent-reach skill link <that-agent's-skills-folder>` |
+
+Confirm placement:
+
+```bash
+agent-reach skill
+```
+
+A typical result lists `"agents": ["codex", "claude-code", "cursor"]` and the link paths. If an agent was installed after `setup`, link it:
+
+```bash
+# Cursor
+agent-reach skill link ~/.cursor/skills
+
+# Claude Code
+agent-reach skill link ~/.claude/skills
+
+# Codex already reads ~/.agents/skills; link only if you keep a separate folder
+agent-reach skill link ~/.codex/skills
+```
+
+To keep an agent from receiving the skill user-wide, run `agent-reach skill unlink <skills-dir>`. Later `setup` and `update` leave that folder alone.
+
+Restart the agent after the skill appears so it reloads skills. Then ask in plain language:
+
+```text
+Use Agent-Reach to search GitHub for coding agents, list the top repositories with URLs, and do not invent sources.
+```
+
+The skill tells the agent to prefer its own search tools for public pages, call `agent-reach` when those tools miss the body, comments, or subtitles, and follow `error.code` / `error.hint`. If the session already has Agent-Reach Cloud MCP tools mounted, the skill says to call those MCP tools.
+
+For ChatGPT or Claude on the web or mobile, where the agent cannot edit local settings, add the remote MCP URL `https://agent-reach.ai/mcp/` in Connectors / Apps and approve OAuth. That hosted path is separate from this local install. See the [Agent-Reach Cloud guide](https://agent-reach.ai/guide).
+
+The repository also ships Claude Code plugin manifests in [`.claude-plugin/`](https://github.com/Panniantong/Agent-Reach/tree/main/.claude-plugin). The documented local path for Cursor, Claude Code, and Codex remains the skill that `setup` installs.
+
+## 4. Hands-on: Build a Trend Scout Brief
+
+This walkthrough uses a topic you choose, searches the channels that are ready, reads the strongest hits, and writes a Markdown brief with citations. GitHub, YouTube search, and web search are enough to finish. Reddit and X are optional follow-ups.
+
+Create a practice folder:
+
+```bash
+mkdir trend-scout
+cd trend-scout
+```
+
+Save this script as `trend_scout.py`. It calls the real CLI, keeps only successful items, and writes `brief.md`.
+
+```python
+#!/usr/bin/env python3
+"""Collect Agent-Reach results and write a cited Markdown brief."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+
+def run_reach(args: list[str]) -> dict:
+    proc = subprocess.run(
+        ["agent-reach", *args],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    try:
+        return json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return {
+            "ok": False,
+            "error": {
+                "code": "BAD_INPUT",
+                "message": proc.stderr.strip() or proc.stdout.strip() or "no JSON",
+            },
+        }
+
+
+def collect(channel: str, action: str, query: str, limit: int = 5) -> dict:
+    return run_reach([channel, action, query, "--limit", str(limit), "--timeout", "45"])
+
+
+def cite(item: dict) -> str:
+    title = item.get("title") or item.get("url") or "Untitled"
+    url = item.get("url") or ""
+    author = item.get("author") or "unknown"
+    published = item.get("published_at") or "date unknown"
+    snippet = (item.get("text") or "").replace("\n", " ").strip()
+    if len(snippet) > 280:
+        snippet = snippet[:277] + "..."
+    link = f"[{title}]({url})" if url else title
+    return f"- {link} — {author}, {published}. {snippet}"
+
+
+def main() -> int:
+    topic = " ".join(sys.argv[1:]).strip() or "coding agents"
+    searches = [
+        ("github", "search"),
+        ("youtube", "search"),
+        ("web", "search"),
+        ("reddit", "search"),
+        ("twitter", "search"),
+    ]
+
+    lines = [
+        f"# Trend scout: {topic}",
+        "",
+        f"Generated {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} with Agent-Reach.",
+        "Every bullet cites a URL returned by the CLI. Failed channels are listed separately.",
+        "",
+    ]
+    failures = []
+    reads = []
+
+    for channel, action in searches:
+        result = collect(channel, action, topic)
+        lines.append(f"## {channel}")
+        lines.append("")
+        if not result.get("ok"):
+            err = result.get("error") or {}
+            failures.append(
+                f"- `{channel} {action}`: `{err.get('code', 'UNKNOWN')}` — {err.get('message', 'no message')}"
+            )
+            lines.append("No usable items from this channel.")
+            lines.append("")
+            continue
+        items = result.get("items") or []
+        if not items:
+            lines.append("The channel succeeded but returned no items.")
+            lines.append("")
+            continue
+        for item in items:
+            lines.append(cite(item))
+            if channel == "github" and item.get("url"):
+                reads.append(("github", item["url"]))
+            if channel == "youtube" and item.get("url"):
+                reads.append(("youtube", item["url"]))
+        lines.append("")
+
+    lines.append("## Follow-up reads")
+    lines.append("")
+    if not reads:
+        lines.append("No GitHub or YouTube URLs were available to read.")
+        lines.append("")
+    for channel, url in reads[:4]:
+        detail = run_reach(["read", url, "--timeout", "45"])
+        if detail.get("ok") and detail.get("items"):
+            item = detail["items"][0]
+            lines.append(cite(item))
+        else:
+            err = detail.get("error") or {}
+            failures.append(
+                f"- `read {url}`: `{err.get('code', 'UNKNOWN')}` — {err.get('message', 'no message')}"
+            )
+            lines.append(f"- Could not read {url}.")
+    lines.append("")
+
+    lines.append("## Channel notes")
+    lines.append("")
+    if failures:
+        lines.extend(failures)
+    else:
+        lines.append("- Every requested channel returned items.")
+    lines.append("")
+    lines.append("Sources above are the CLI results. Re-run the scout before treating a ranking as current.")
+    lines.append("")
+
+    path = "brief.md"
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines))
+    print(f"Wrote {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+```
+
+Run it:
+
+```bash
+python3 trend_scout.py "coding agents"
+```
+
+Then open `brief.md`. A successful GitHub section cites repository URLs such as `https://github.com/wshobson/agents`. A successful YouTube section cites watch URLs. A successful web section cites articles the Exa backend returned.
+
+You can also run the same searches by hand and inspect the JSON:
+
+```bash
+agent-reach github search "coding agents" --limit 3
+agent-reach youtube search "coding agents" --limit 3
+agent-reach web search "coding agents 2026" --limit 3
+agent-reach github read Panniantong/Agent-Reach
+agent-reach read https://github.com/Panniantong/Agent-Reach
+agent-reach youtube subtitle "VIDEO_URL" --lang en
+agent-reach reddit search "coding agents" --limit 3
+agent-reach twitter search "coding agents" --limit 3
+```
+
+Each successful call returns `ok: true` and `items` with `title`, `url`, `author`, `published_at`, and `text`. Failed calls return `ok: false` and an `error` with `code`, `message`, and `hint`.
+
+Give the coding agent this prompt after the skill is loaded:
+
+```text
+Use the agent-reach skill. Scout the topic "coding agents".
+1. Run agent-reach doctor --text and tell me which of github, youtube, web, reddit, and twitter are ready.
+2. Search github, youtube, and web with --limit 5. If reddit or twitter is added, search those too.
+3. Read the top GitHub repository and, if YouTube read works on this network, the top video.
+4. Write brief.md with one section per channel, a markdown link for every claim, and a Channel notes section that quotes any error.code when a channel fails.
+5. Do not log in, post, or paste cookies. If a channel returns NEED_LOGIN or PLATFORM_BLOCKED, record that and continue with the channels that succeeded.
+```
+
+Review the brief yourself. Keep a citation only when the URL appears in the CLI output. If YouTube search works but `read` or `subtitle` returns `PLATFORM_BLOCKED`, keep the search hits and say the video body was not retrieved. If Reddit returns a network-security 403, say the current network was refused; do not treat that as a missing login.
+
+## 5. Update, Remove, and Uninstall
+
+Check for a newer release without installing it:
+
+```bash
+agent-reach update --check
+```
+
+Update only after you agree:
+
+```bash
+agent-reach update
+```
+
+`update` upgrades the program, every added channel's tools, and the skill. Show `result.user_actions` if any remain.
+
+Remove a channel, including a default one:
+
+```bash
+agent-reach remove v2ex
+```
+
+Preview uninstall, then remove what Agent-Reach installed:
+
+```bash
+agent-reach uninstall --dry-run
+agent-reach uninstall
+```
+
+## Troubleshooting
+
+| Symptom | Next step |
+| --- | --- |
+| `pip install agent-reach` installed the wrong project | Uninstall that package. Install with `uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip` |
+| `agent-reach` is not found after install | Run `uv tool update-shell` and open a new terminal |
+| `setup` reports Bilibili `UPSTREAM_BROKEN` | Other default channels can still work. Run `agent-reach add bilibili` and `agent-reach doctor --text` |
+| `doctor` shows `unverified` | Run `agent-reach check <channel> --text`. Install success is not a live check |
+| Reddit or X search says to run `agent-reach add` | The channel is still `not_added`. Run `agent-reach add reddit` or `agent-reach add twitter` |
+| Reddit returns HTTP 403 network security | Wait and retry later, or retry from another network. Logging in again will not clear a network block |
+| X search returns `NEED_LOGIN` | Run `agent-reach login twitter` and sign in yourself in the dedicated browser |
+| YouTube returns `PLATFORM_BLOCKED` | Stop that request. A bot check does not prove the public video requires login. Keep any search hits you already have |
+| `NEED_SETUP` | Run `agent-reach doctor --text` and follow the channel problem, or `agent-reach add <channel>` |
+| `RATE_LIMITED` | Wait for `retry_after_seconds`. Do not switch accounts to keep requesting |
+| `TIMEOUT` | Retry later or pass a larger `--timeout SECONDS`. On a restricted network, `agent-reach configure proxy` |
+| Port 9222 belongs to an unmanaged browser | Leave the other tool running and set `agent-reach configure browser-port 9333` |
+| The agent does not use Agent-Reach | Run `agent-reach skill`, link the agent's skills folder, then restart the agent |
+| A default channel disappeared after update | Removed defaults stay removed. Run `agent-reach add <channel>` to bring one back |
+
+Error codes from the CLI: `NEED_SETUP`, `NEED_LOGIN`, `UPSTREAM_BROKEN`, `TIMEOUT`, `RATE_LIMITED`, `NOT_FOUND`, `BAD_INPUT`, plus `PLATFORM_BLOCKED` and `BUSY` on browser channels. Follow `error.hint`.
+
+## Conclusion
+
+Agent-Reach gives a local coding agent one read-only CLI for GitHub, YouTube, web pages, and a growing set of community platforms, without a paid API for each site. Install from the GitHub release, run `setup`, confirm health with `doctor` and `check`, connect the skill to Cursor, Claude Code, or Codex, then scout a topic and keep only cited results.
+
+Use the [English README](https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md) for the current channel table, [install.md](https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md) for install and upgrade, [troubleshooting.md](https://github.com/Panniantong/Agent-Reach/blob/main/docs/troubleshooting.md) for error codes, and [agent-reach.ai](https://agent-reach.ai) when you want the hosted Cloud MCP. The source of truth for commands remains [`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach).
